@@ -1,0 +1,1853 @@
+{
+  "title": "Sample ECommerce",
+  "desc": "",
+  "source": null,
+  "type": "dashboard",
+  "style": {
+    "palette": {
+      "name": "Vivid",
+      "colors": [
+        "#00cee6",
+        "#9b9bd7",
+        "#6EDA55",
+        "#fc7570",
+        "#fbb755",
+        "#218A8C"
+      ]
+    }
+  },
+  "layout": {
+    "instanceid": "9D1D7-95CB-17",
+    "type": "columnar",
+    "columns": [
+      {
+        "width": 100,
+        "cells": [
+          {
+            "subcells": [
+              {
+                "elements": [
+                  {
+                    "minHeight": 64,
+                    "maxHeight": 1028,
+                    "height": "88px",
+                    "minWidth": 48,
+                    "maxWidth": 1028,
+                    "defaultWidth": 512,
+                    "widgetid": "68dae2c19e8028a69c6a41fb"
+                  }
+                ],
+                "width": 33.333333333333336,
+                "stretchable": false,
+                "pxlWidth": 439.664,
+                "index": 0
+              },
+              {
+                "elements": [
+                  {
+                    "minHeight": 64,
+                    "maxHeight": 1028,
+                    "height": "88px",
+                    "minWidth": 48,
+                    "maxWidth": 1028,
+                    "defaultWidth": 512,
+                    "widgetid": "68dae3519e8028a69c6a41fd"
+                  }
+                ],
+                "width": 33.333333333333336,
+                "stretchable": false,
+                "pxlWidth": 439.664,
+                "index": 1
+              },
+              {
+                "elements": [
+                  {
+                    "minHeight": 64,
+                    "maxHeight": 1028,
+                    "height": "88px",
+                    "minWidth": 48,
+                    "maxWidth": 1028,
+                    "defaultWidth": 512,
+                    "widgetid": "68dae4009e8028a69c6a4205"
+                  }
+                ],
+                "width": 33.333333333333336,
+                "stretchable": false,
+                "pxlWidth": 439.664,
+                "index": 2
+              }
+            ]
+          },
+          {
+            "subcells": [
+              {
+                "elements": [
+                  {
+                    "minHeight": 96,
+                    "maxHeight": 2048,
+                    "minWidth": 128,
+                    "maxWidth": 2048,
+                    "height": 384,
+                    "defaultWidth": 512,
+                    "widgetid": "68dae1c09e8028a69c6a41f1"
+                  }
+                ],
+                "width": 100,
+                "stretchable": false,
+                "pxlWidth": 1319,
+                "index": 0
+              }
+            ]
+          },
+          {
+            "subcells": [
+              {
+                "elements": [
+                  {
+                    "minHeight": 96,
+                    "maxHeight": 2048,
+                    "minWidth": 128,
+                    "maxWidth": 2048,
+                    "height": 384,
+                    "defaultWidth": 512,
+                    "widgetid": "68dae23f9e8028a69c6a41f9"
+                  }
+                ],
+                "width": 50,
+                "stretchable": false,
+                "pxlWidth": 659.5,
+                "index": 0
+              },
+              {
+                "elements": [
+                  {
+                    "minHeight": 96,
+                    "maxHeight": 2048,
+                    "minWidth": 128,
+                    "maxWidth": 2048,
+                    "height": 384,
+                    "defaultWidth": 512,
+                    "widgetid": "68dae3ce9e8028a69c6a4203"
+                  }
+                ],
+                "width": 50,
+                "stretchable": false,
+                "pxlWidth": 659.5,
+                "index": 1
+              }
+            ]
+          },
+          {
+            "subcells": [
+              {
+                "elements": [
+                  {
+                    "minHeight": 128,
+                    "maxHeight": 2048,
+                    "minWidth": 128,
+                    "maxWidth": 2048,
+                    "height": "444px",
+                    "defaultWidth": 512,
+                    "widgetid": "68dae70a9e8028a69c6a420d",
+                    "autoHeight": "746px"
+                  }
+                ],
+                "width": 50,
+                "stretchable": false,
+                "pxlWidth": 659.5,
+                "index": 0
+              },
+              {
+                "elements": [
+                  {
+                    "minHeight": 102,
+                    "maxHeight": 1024,
+                    "minWidth": 128,
+                    "maxWidth": 2048,
+                    "height": "444px",
+                    "defaultWidth": 512,
+                    "widgetid": "6995bbe9364bdad429c76063"
+                  }
+                ],
+                "width": 50,
+                "stretchable": false,
+                "pxlWidth": 659.5,
+                "index": 1
+              }
+            ]
+          }
+        ],
+        "pxlWidth": 1319,
+        "index": 0
+      }
+    ]
+  },
+  "original": null,
+  "dataExploration": false,
+  "lastOpened": null,
+  "previewLayout": [],
+  "oid": "68dae1429e8028a69c6a41ee",
+  "datasource": {
+    "address": "LocalHost",
+    "title": "Sample ECommerce 2",
+    "id": "localhost_aSampleIAAaECommerceIAAa2",
+    "database": "aSampleIAAaECommerceIAAa2",
+    "fullname": "localhost/Sample ECommerce 2",
+    "live": false
+  },
+  "filters": [
+    {
+      "jaql": {
+        "table": "Country Dim",
+        "column": "Country",
+        "dim": "[Country Dim.Country]",
+        "datatype": "text",
+        "columnTitle": "Country",
+        "tableTitle": "Country Dim",
+        "merged": true,
+        "isDashboardFilter": true,
+        "datasource": {
+          "address": "LocalHost",
+          "title": "Sample ECommerce 2",
+          "id": "localhost_aSampleIAAaECommerceIAAa2",
+          "database": "aSampleIAAaECommerceIAAa2",
+          "fullname": "localhost/Sample ECommerce 2",
+          "live": false
+        },
+        "locale": "en-us",
+        "title": "Country",
+        "collapsed": true,
+        "filter": {
+          "explicit": false,
+          "multiSelection": true,
+          "all": true
+        }
+      },
+      "instanceid": "C487F-E395-40",
+      "isCascading": false,
+      "disabled": false
+    },
+    {
+      "jaql": {
+        "table": "Commerce Fact",
+        "column": "Date",
+        "dim": "[Commerce Fact.Date (Calendar)]",
+        "datatype": "datetime",
+        "columnTitle": "Date",
+        "tableTitle": "Commerce Fact",
+        "merged": true,
+        "isDashboardFilter": true,
+        "datasource": {
+          "address": "LocalHost",
+          "title": "Sample ECommerce 2",
+          "id": "localhost_aSampleIAAaECommerceIAAa2",
+          "database": "aSampleIAAaECommerceIAAa2",
+          "fullname": "localhost/Sample ECommerce 2",
+          "live": false
+        },
+        "firstday": "mon",
+        "locale": "en-us",
+        "level": "years",
+        "title": "Years in Date",
+        "filter": {
+          "level": "years",
+          "explicit": true,
+          "multiSelection": true,
+          "members": [
+            "2013-01-01T00:00:00"
+          ]
+        },
+        "collapsed": true
+      },
+      "instanceid": "7857C-5F2F-11",
+      "isCascading": false
+    },
+    {
+      "jaql": {
+        "table": "Category",
+        "column": "Category",
+        "dim": "[Category.Category]",
+        "datatype": "text",
+        "columnTitle": "Category",
+        "tableTitle": "Category",
+        "merged": true,
+        "isDashboardFilter": true,
+        "datasource": {
+          "address": "LocalHost",
+          "title": "Sample ECommerce 2",
+          "id": "localhost_aSampleIAAaECommerceIAAa2",
+          "database": "aSampleIAAaECommerceIAAa2",
+          "fullname": "localhost/Sample ECommerce 2",
+          "live": false
+        },
+        "locale": "en-us",
+        "title": "Category",
+        "filter": {
+          "explicit": false,
+          "multiSelection": true,
+          "all": true
+        },
+        "collapsed": true
+      },
+      "instanceid": "8DD9F-B59A-46",
+      "isCascading": false
+    }
+  ],
+  "editing": true,
+  "settings": {
+    "autoUpdateOnFiltersChange": true
+  },
+  "filterRelations": [],
+  "filterToDatasourceMapping": {},
+  "defaultFilterRelations": [],
+  "defaultFilters": [
+    {
+      "jaql": {
+        "table": "Commerce Fact",
+        "column": "Date",
+        "dim": "[Commerce Fact.Date (Calendar)]",
+        "datatype": "datetime",
+        "columnTitle": "Date",
+        "tableTitle": "Commerce Fact",
+        "merged": true,
+        "isDashboardFilter": true,
+        "datasource": {
+          "address": "LocalHost",
+          "title": "Sample ECommerce 2",
+          "id": "localhost_aSampleIAAaECommerceIAAa2",
+          "database": "aSampleIAAaECommerceIAAa2",
+          "fullname": "localhost/Sample ECommerce 2",
+          "live": false
+        },
+        "firstday": "mon",
+        "locale": "en-us",
+        "level": "years",
+        "title": "Years in Date",
+        "filter": {
+          "level": "years",
+          "explicit": true,
+          "multiSelection": true,
+          "members": [
+            "2013-01-01T00:00:00"
+          ]
+        },
+        "collapsed": true
+      },
+      "instanceid": "7857C-5F2F-11",
+      "isCascading": false
+    },
+    {
+      "jaql": {
+        "table": "Country Dim",
+        "column": "Country",
+        "dim": "[Country Dim.Country]",
+        "datatype": "text",
+        "columnTitle": "Country",
+        "tableTitle": "Country Dim",
+        "merged": true,
+        "isDashboardFilter": true,
+        "datasource": {
+          "address": "LocalHost",
+          "title": "Sample ECommerce 2",
+          "id": "localhost_aSampleIAAaECommerceIAAa2",
+          "database": "aSampleIAAaECommerceIAAa2",
+          "fullname": "localhost/Sample ECommerce 2",
+          "live": false
+        },
+        "locale": "en-us",
+        "title": "Country",
+        "filter": {
+          "explicit": false,
+          "multiSelection": true,
+          "all": true
+        },
+        "collapsed": true
+      },
+      "instanceid": "C487F-E395-40",
+      "isCascading": false
+    },
+    {
+      "jaql": {
+        "table": "Category",
+        "column": "Category",
+        "dim": "[Category.Category]",
+        "datatype": "text",
+        "columnTitle": "Category",
+        "tableTitle": "Category",
+        "merged": true,
+        "isDashboardFilter": true,
+        "datasource": {
+          "address": "LocalHost",
+          "title": "Sample ECommerce 2",
+          "id": "localhost_aSampleIAAaECommerceIAAa2",
+          "database": "aSampleIAAaECommerceIAAa2",
+          "fullname": "localhost/Sample ECommerce 2",
+          "live": false
+        },
+        "locale": "en-us",
+        "title": "Category",
+        "filter": {
+          "explicit": false,
+          "multiSelection": true,
+          "all": true
+        },
+        "collapsed": true
+      },
+      "instanceid": "8DD9F-B59A-46",
+      "isCascading": false
+    }
+  ],
+  "allowChangeSubscription": false,
+  "subscription": {
+    "executionPerDay": 1,
+    "schedule": "* * * * * *",
+    "isDataChange": true,
+    "type": "onUpdate",
+    "reportType": {
+      "inline": true
+    },
+    "emailSettings": {
+      "isEmail": true,
+      "isPdf": false
+    },
+    "context": {
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    "startAt": "2025-10-08",
+    "tzName": "America/Sao_Paulo",
+    "timezone": 180,
+    "active": false,
+    "subscribe": false
+  },
+  "isPublic": null,
+  "parentFolder": null,
+  "script": "(function() {\n\tconsole.log(\"Just a script\")\n})()",
+  "widgets": [
+    {
+      "title": "Revenue By Condition",
+      "type": "histogramwidget",
+      "subtype": "histogramwidget",
+      "oid": "6995bbe9364bdad429c76063",
+      "desc": null,
+      "source": "6995c1df1474fcadb39d4025",
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "aLOCALHOST_aSAMPLEIAAaECOMMERCEIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "LocalHost/Sample ECommerce 2"
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "Categories",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Condition",
+                  "dim": "[Commerce Fact.Condition]",
+                  "datatype": "text",
+                  "columnTitle": "Condition",
+                  "tableTitle": "Commerce Fact",
+                  "merged": true,
+                  "title": "Condition"
+                },
+                "instanceid": "01825-DD76-98"
+              }
+            ]
+          },
+          {
+            "name": "Value",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Revenue",
+                  "dim": "[Commerce Fact.Revenue]",
+                  "datatype": "numeric",
+                  "columnTitle": "Revenue",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Revenue"
+                },
+                "instanceid": "D1E91-1A46-11",
+                "format": {
+                  "color": {
+                    "type": "color"
+                  },
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": true
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "isdefault": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "BinCount": 11,
+        "Labels": {
+          "Show": true,
+          "Type": "Percent"
+        },
+        "HistogramRange": {
+          "Min": 0,
+          "Max": 4496232.59765625
+        },
+        "ShowBarBorder": false,
+        "GradientFill": false,
+        "BinningType": "Automatic",
+        "ManualBinText": "",
+        "BarWidth": "BasedOnBinSize",
+        "BinSizePercision": 0,
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": [
+            {
+              "id": "condition",
+              "title": "Condition",
+              "singular": "Condition",
+              "plural": "Condition"
+            }
+          ]
+        }
+      },
+      "instanceid": "06ED5-EDE9-02",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "select",
+        "selector": false,
+        "title": false,
+        "autoUpdateOnEveryChange": true
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    {
+      "title": "Monthly Revenue By Country",
+      "type": "chart/column",
+      "subtype": "column/stackedcolumn",
+      "oid": "68dae1c09e8028a69c6a41f1",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "categories",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Date",
+                  "dim": "[Commerce Fact.Date (Calendar)]",
+                  "datatype": "datetime",
+                  "columnTitle": "Date",
+                  "tableTitle": "Commerce Fact",
+                  "merged": true,
+                  "level": "months",
+                  "title": "Months in Date"
+                },
+                "instanceid": "A1A45-0F28-7C",
+                "field": {
+                  "id": "[Commerce Fact.Date (Calendar)]_years",
+                  "index": 0
+                },
+                "format": {
+                  "mask": {
+                    "years": "yyyy",
+                    "quarters": "yyyy Q",
+                    "months": "MM/yyyy",
+                    "weeks": "ww yyyy",
+                    "days": "shortDate",
+                    "minutes": "HH:mm",
+                    "seconds": "MM/dd/yyyy HH:mm:ss",
+                    "dateAndTime": "MM/dd/yyyy HH:mm",
+                    "isdefault": true
+                  }
+                },
+                "panel": "rows",
+                "hierarchies": [
+                  "calendar",
+                  "calendar - weeks"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "values",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Revenue",
+                  "dim": "[Commerce Fact.Revenue]",
+                  "datatype": "numeric",
+                  "columnTitle": "Revenue",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Revenue"
+                },
+                "instanceid": "CF3E0-9B97-73",
+                "panel": "measures",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": true
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "break by",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Country Dim",
+                  "column": "Country",
+                  "dim": "[Country Dim.Country]",
+                  "datatype": "text",
+                  "columnTitle": "Country",
+                  "tableTitle": "Country Dim",
+                  "merged": true,
+                  "title": "Country"
+                },
+                "instanceid": "CD6C2-D0A6-32",
+                "format": {
+                  "members": {}
+                },
+                "panel": "rows"
+              }
+            ]
+          },
+          {
+            "name": "filters",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Date",
+                  "dim": "[Commerce Fact.Date (Calendar)]",
+                  "datatype": "datetime",
+                  "columnTitle": "Date",
+                  "tableTitle": "Commerce Fact",
+                  "merged": true,
+                  "level": "years",
+                  "title": "Months in Date",
+                  "datasource": {
+                    "address": "LocalHost",
+                    "title": "Sample ECommerce 2",
+                    "id": "localhost_aSampleIAAaECommerceIAAa2",
+                    "database": "aSampleIAAaECommerceIAAa2",
+                    "fullname": "localhost/Sample ECommerce 2",
+                    "live": false
+                  },
+                  "firstday": "mon",
+                  "locale": "en-us",
+                  "collapsed": true,
+                  "filter": {
+                    "level": "years",
+                    "explicit": false,
+                    "multiSelection": true,
+                    "all": true
+                  }
+                },
+                "instanceid": "0F9B8-BB97-A3",
+                "panel": "scope",
+                "format": {
+                  "mask": {
+                    "years": "yyyy",
+                    "quarters": "yyyy Q",
+                    "months": "MM/yyyy",
+                    "weeks": "ww yyyy",
+                    "days": "shortDate",
+                    "minutes": "HH:mm",
+                    "seconds": "MM/dd/yyyy HH:mm:ss",
+                    "dateAndTime": "MM/dd/yyyy HH:mm",
+                    "isdefault": true
+                  }
+                },
+                "title": "Months in Date"
+              }
+            ]
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "legend": {
+          "enabled": false,
+          "position": "bottom"
+        },
+        "seriesLabels": {
+          "enabled": false,
+          "rotation": 0,
+          "labels": {
+            "enabled": true,
+            "types": {
+              "count": false,
+              "percentage": false,
+              "relative": false,
+              "totals": false
+            },
+            "stacked": true,
+            "stackedPercentage": false
+          }
+        },
+        "xAxis": {
+          "enabled": true,
+          "ticks": true,
+          "labels": {
+            "enabled": true,
+            "rotation": 0
+          },
+          "title": {
+            "enabled": false
+          },
+          "x2Title": {
+            "enabled": false
+          },
+          "gridLines": true,
+          "isIntervalEnabled": false
+        },
+        "yAxis": {
+          "inactive": false,
+          "enabled": true,
+          "ticks": true,
+          "labels": {
+            "enabled": true,
+            "rotation": 0
+          },
+          "title": {
+            "enabled": false
+          },
+          "gridLines": true,
+          "logarithmic": false,
+          "isIntervalEnabled": true,
+          "hideMinMax": false
+        },
+        "y2Axis": {
+          "inactive": true,
+          "enabled": true,
+          "ticks": true,
+          "labels": {
+            "enabled": true,
+            "rotation": 0
+          },
+          "title": {
+            "enabled": false
+          },
+          "gridLines": false,
+          "logarithmic": false,
+          "isIntervalEnabled": true,
+          "hideMinMax": false
+        },
+        "navigator": {
+          "enabled": true
+        },
+        "dataLimits": {
+          "seriesCapacity": 50,
+          "categoriesCapacity": 100000
+        },
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": [
+            {
+              "id": "months_in_date",
+              "title": "Months in Date",
+              "singular": "Months in Date",
+              "plural": "Months in Date"
+            },
+            {
+              "id": "country",
+              "title": "Country",
+              "singular": "Country",
+              "plural": "Country"
+            }
+          ]
+        }
+      },
+      "instanceid": "327DC-6719-39",
+      "realTimeRefreshing": false,
+      "viewState": {
+        "activeTab": "design"
+      },
+      "options": {
+        "dashboardFiltersMode": "select",
+        "selector": true,
+        "triggersDomready": true,
+        "autoUpdateOnEveryChange": true,
+        "drillToAnywhere": true,
+        "previousScrollerLocation": {
+          "min": 0,
+          "max": 49
+        }
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    {
+      "title": "Sales By Category",
+      "type": "chart/pie",
+      "subtype": "pie/donut",
+      "oid": "68dae23f9e8028a69c6a41f9",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "categories",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Category",
+                  "column": "Category",
+                  "dim": "[Category.Category]",
+                  "datatype": "text",
+                  "columnTitle": "Category",
+                  "tableTitle": "Category",
+                  "merged": true,
+                  "title": "Category"
+                },
+                "instanceid": "7CD06-E9B9-08",
+                "field": {
+                  "id": "[Category.Category]",
+                  "index": 0
+                },
+                "format": {
+                  "colorIndex": 1,
+                  "members": {}
+                }
+              }
+            ]
+          },
+          {
+            "name": "values",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Cost",
+                  "dim": "[Commerce Fact.Cost]",
+                  "datatype": "numeric",
+                  "columnTitle": "Cost",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Cost"
+                },
+                "instanceid": "AD51E-A0B7-C2",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": true
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  }
+                },
+                "field": {
+                  "id": "[Commerce Fact.Cost]_sum",
+                  "index": 1
+                }
+              }
+            ]
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "legend": {
+          "enabled": false,
+          "position": "left"
+        },
+        "labels": {
+          "enabled": true,
+          "categories": true,
+          "value": true,
+          "percent": false,
+          "decimals": false,
+          "fontFamily": "Open Sans",
+          "color": "red"
+        },
+        "convolution": {
+          "enabled": true,
+          "selectedConvolutionType": "byPercentage",
+          "minimalIndependentSlicePercentage": 3,
+          "independentSlicesCount": 7
+        },
+        "dataLimits": {
+          "seriesCapacity": 100000
+        },
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": [
+            {
+              "id": "category",
+              "title": "Category",
+              "singular": "Category",
+              "plural": "Category"
+            }
+          ]
+        }
+      },
+      "instanceid": "AD66E-15E1-64",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "select",
+        "selector": true,
+        "triggersDomready": true,
+        "autoUpdateOnEveryChange": true,
+        "drillToAnywhere": true
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    {
+      "title": "Total Cost",
+      "type": "indicator",
+      "subtype": "indicator/numeric",
+      "oid": "68dae2c19e8028a69c6a41fb",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "value",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Cost",
+                  "dim": "[Commerce Fact.Cost]",
+                  "datatype": "numeric",
+                  "columnTitle": "Cost",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Cost"
+                },
+                "instanceid": "4FB00-FFB3-41",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": false
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  },
+                  "color": {
+                    "colorIndex": 0,
+                    "type": "color"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "secondary",
+            "items": []
+          },
+          {
+            "name": "min",
+            "items": []
+          },
+          {
+            "name": "max",
+            "items": []
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "subtype": "simple",
+        "skin": "horizontal",
+        "components": {
+          "title": {
+            "inactive": false,
+            "enabled": false
+          },
+          "icon": {
+            "inactive": true,
+            "enabled": true
+          },
+          "secondaryTitle": {
+            "inactive": true,
+            "enabled": true
+          }
+        },
+        "indicator/numeric": {
+          "subtype": "simple",
+          "skin": "vertical",
+          "components": {
+            "title": {
+              "inactive": false,
+              "enabled": true
+            },
+            "icon": {
+              "inactive": false,
+              "enabled": true
+            },
+            "secondaryTitle": {
+              "inactive": true,
+              "enabled": true
+            }
+          }
+        },
+        "indicator/gauge": {
+          "subtype": "round",
+          "skin": "1",
+          "components": {
+            "ticks": {
+              "inactive": false,
+              "enabled": true
+            },
+            "labels": {
+              "inactive": false,
+              "enabled": true
+            },
+            "title": {
+              "inactive": false,
+              "enabled": true
+            },
+            "secondaryTitle": {
+              "inactive": true,
+              "enabled": true
+            }
+          }
+        },
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": []
+        }
+      },
+      "instanceid": "6475D-EC90-9E",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "filter",
+        "selector": false,
+        "disallowSelector": true,
+        "triggersDomready": true,
+        "autoUpdateOnEveryChange": true,
+        "supportsHierarchies": false
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    {
+      "title": "Total Revenue",
+      "type": "indicator",
+      "subtype": "indicator/numeric",
+      "oid": "68dae3519e8028a69c6a41fd",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "value",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Revenue",
+                  "dim": "[Commerce Fact.Revenue]",
+                  "datatype": "numeric",
+                  "columnTitle": "Revenue",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Revenue"
+                },
+                "instanceid": "8CA4B-6703-31",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": false
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  },
+                  "color": {
+                    "colorIndex": 0,
+                    "type": "color"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "secondary",
+            "items": []
+          },
+          {
+            "name": "min",
+            "items": []
+          },
+          {
+            "name": "max",
+            "items": []
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "subtype": "simple",
+        "skin": "vertical",
+        "components": {
+          "title": {
+            "inactive": false,
+            "enabled": false
+          },
+          "icon": {
+            "inactive": true,
+            "enabled": true
+          },
+          "secondaryTitle": {
+            "inactive": true,
+            "enabled": true
+          }
+        },
+        "indicator/numeric": {
+          "subtype": "simple",
+          "skin": "vertical",
+          "components": {
+            "title": {
+              "inactive": false,
+              "enabled": true
+            },
+            "icon": {
+              "inactive": false,
+              "enabled": true
+            },
+            "secondaryTitle": {
+              "inactive": true,
+              "enabled": true
+            }
+          }
+        },
+        "indicator/gauge": {
+          "subtype": "round",
+          "skin": "1",
+          "components": {
+            "ticks": {
+              "inactive": false,
+              "enabled": true
+            },
+            "labels": {
+              "inactive": false,
+              "enabled": true
+            },
+            "title": {
+              "inactive": false,
+              "enabled": true
+            },
+            "secondaryTitle": {
+              "inactive": true,
+              "enabled": true
+            }
+          }
+        },
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": []
+        }
+      },
+      "instanceid": "5761F-62EE-2E",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "filter",
+        "selector": false,
+        "disallowSelector": true,
+        "triggersDomready": true,
+        "autoUpdateOnEveryChange": true,
+        "supportsHierarchies": false
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    {
+      "title": "Total Revenue/Cost",
+      "type": "chart/line",
+      "subtype": "line/basic",
+      "oid": "68dae3ce9e8028a69c6a4203",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "x-axis",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Date",
+                  "dim": "[Commerce Fact.Date (Calendar)]",
+                  "datatype": "datetime",
+                  "columnTitle": "Date",
+                  "tableTitle": "Commerce Fact",
+                  "merged": true,
+                  "level": "months",
+                  "title": "Months in Date"
+                },
+                "instanceid": "EF8F3-A770-57",
+                "field": {
+                  "id": "[Commerce Fact.Date (Calendar)]_years",
+                  "index": 0
+                },
+                "format": {
+                  "mask": {
+                    "years": "yyyy",
+                    "quarters": "yyyy Q",
+                    "months": "MM/yyyy",
+                    "weeks": "ww yyyy",
+                    "days": "shortDate",
+                    "minutes": "HH:mm",
+                    "seconds": "MM/dd/yyyy HH:mm:ss",
+                    "dateAndTime": "MM/dd/yyyy HH:mm",
+                    "isdefault": true
+                  }
+                },
+                "panel": "rows"
+              }
+            ]
+          },
+          {
+            "name": "values",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Revenue",
+                  "dim": "[Commerce Fact.Revenue]",
+                  "datatype": "numeric",
+                  "columnTitle": "Revenue",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Revenue"
+                },
+                "instanceid": "2F716-07CA-7F",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": true
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  },
+                  "color": {
+                    "colorIndex": 0,
+                    "type": "color"
+                  }
+                },
+                "panel": "measures"
+              },
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Cost",
+                  "dim": "[Commerce Fact.Cost]",
+                  "datatype": "numeric",
+                  "columnTitle": "Cost",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Cost"
+                },
+                "instanceid": "19E3D-F00A-DA",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": true
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  },
+                  "color": {
+                    "colorIndex": 1,
+                    "type": "color"
+                  }
+                },
+                "panel": "measures"
+              }
+            ]
+          },
+          {
+            "name": "break by",
+            "items": []
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "lineWidth": {
+          "width": "bold"
+        },
+        "legend": {
+          "enabled": true,
+          "position": "bottom"
+        },
+        "seriesLabels": {
+          "enabled": false,
+          "rotation": 0
+        },
+        "markers": {
+          "enabled": false,
+          "fill": "filled",
+          "size": "small"
+        },
+        "xAxis": {
+          "enabled": true,
+          "ticks": true,
+          "labels": {
+            "enabled": true,
+            "rotation": 0
+          },
+          "title": {
+            "enabled": false
+          },
+          "x2Title": {
+            "enabled": false
+          },
+          "gridLines": true
+        },
+        "yAxis": {
+          "inactive": true,
+          "enabled": true,
+          "ticks": true,
+          "labels": {
+            "enabled": true,
+            "rotation": 0
+          },
+          "title": {
+            "enabled": false
+          },
+          "gridLines": true,
+          "logarithmic": false
+        },
+        "y2Axis": {
+          "inactive": true,
+          "enabled": true,
+          "ticks": true,
+          "labels": {
+            "enabled": true,
+            "rotation": 0
+          },
+          "title": {
+            "enabled": false
+          },
+          "gridLines": false,
+          "logarithmic": false
+        },
+        "navigator": {
+          "enabled": true
+        },
+        "dataLimits": {
+          "seriesCapacity": 50,
+          "categoriesCapacity": 100000
+        }
+      },
+      "instanceid": "A5560-705D-7C",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "select",
+        "selector": true,
+        "triggersDomready": true,
+        "autoUpdateOnEveryChange": true,
+        "drillToAnywhere": true,
+        "previousScrollerLocation": {
+          "min": null,
+          "max": null
+        }
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee"
+    },
+    {
+      "title": "Cost/Revenue",
+      "type": "indicator",
+      "subtype": "indicator/numeric",
+      "oid": "68dae4009e8028a69c6a4205",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "value",
+            "items": [
+              {
+                "jaql": {
+                  "type": "measure",
+                  "formula": "(sum([49A9D-39B]) - SUM([CF498-AD3]))",
+                  "context": {
+                    "[CF498-AD3]": {
+                      "table": "Commerce Fact",
+                      "column": "Revenue",
+                      "dim": "[Commerce Fact.Revenue]",
+                      "datatype": "numeric",
+                      "columnTitle": "Revenue",
+                      "tableTitle": "Commerce Fact",
+                      "agg": "sum",
+                      "title": "Total Revenue"
+                    },
+                    "[49A9D-39B]": {
+                      "table": "Commerce Fact",
+                      "column": "Cost",
+                      "dim": "[Commerce Fact.Cost]",
+                      "datatype": "numeric",
+                      "columnTitle": "Cost",
+                      "tableTitle": "Commerce Fact",
+                      "agg": "sum",
+                      "title": "Total Cost"
+                    }
+                  },
+                  "title": "(sum([Total Cost]) - SUM([Total Revenue]))",
+                  "columnTitle": "(sum([Total Cost]) - SUM([Total Revenue]))"
+                },
+                "instanceid": "42166-3A02-A5",
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "abbreviations": {
+                      "t": true,
+                      "b": true,
+                      "m": true,
+                      "k": false
+                    },
+                    "separated": true,
+                    "decimals": "auto",
+                    "abbreviateAll": false,
+                    "isdefault": true
+                  },
+                  "color": {
+                    "colorIndex": 0,
+                    "type": "color"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "secondary",
+            "items": []
+          },
+          {
+            "name": "min",
+            "items": []
+          },
+          {
+            "name": "max",
+            "items": []
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "subtype": "simple",
+        "skin": "vertical",
+        "components": {
+          "title": {
+            "inactive": false,
+            "enabled": false
+          },
+          "icon": {
+            "inactive": true,
+            "enabled": true
+          },
+          "secondaryTitle": {
+            "inactive": true,
+            "enabled": true
+          }
+        },
+        "indicator/numeric": {
+          "subtype": "simple",
+          "skin": "vertical",
+          "components": {
+            "title": {
+              "inactive": false,
+              "enabled": true
+            },
+            "icon": {
+              "inactive": false,
+              "enabled": true
+            },
+            "secondaryTitle": {
+              "inactive": true,
+              "enabled": true
+            }
+          }
+        },
+        "indicator/gauge": {
+          "subtype": "round",
+          "skin": "1",
+          "components": {
+            "ticks": {
+              "inactive": false,
+              "enabled": true
+            },
+            "labels": {
+              "inactive": false,
+              "enabled": true
+            },
+            "title": {
+              "inactive": false,
+              "enabled": true
+            },
+            "secondaryTitle": {
+              "inactive": true,
+              "enabled": true
+            }
+          }
+        },
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": []
+        }
+      },
+      "instanceid": "3AA5C-AA8C-F0",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "filter",
+        "selector": false,
+        "disallowSelector": true,
+        "triggersDomready": true,
+        "autoUpdateOnEveryChange": true,
+        "supportsHierarchies": false
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee",
+      "script": "(function() {\n\tconsole.lo\n})()"
+    },
+    {
+      "title": "Top Brand Sales",
+      "type": "pivot2",
+      "subtype": "pivot2",
+      "oid": "68dae70a9e8028a69c6a420d",
+      "desc": null,
+      "source": null,
+      "datasource": {
+        "address": "LocalHost",
+        "title": "Sample ECommerce 2",
+        "id": "localhost_aSampleIAAaECommerceIAAa2",
+        "database": "aSampleIAAaECommerceIAAa2",
+        "fullname": "localhost/Sample ECommerce 2",
+        "live": false
+      },
+      "selection": null,
+      "metadata": {
+        "ignore": {
+          "dimensions": [],
+          "ids": [],
+          "all": false
+        },
+        "panels": [
+          {
+            "name": "rows",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Brand",
+                  "column": "Brand",
+                  "dim": "[Brand.Brand]",
+                  "datatype": "text",
+                  "columnTitle": "Brand",
+                  "tableTitle": "Brand",
+                  "merged": true,
+                  "title": "Brand",
+                  "sort": null
+                },
+                "instanceid": "3443D-E8F9-E7",
+                "field": {
+                  "id": "[Brand.Brand]",
+                  "index": 0
+                },
+                "panel": "rows",
+                "format": {
+                  "width": 1318.859375
+                }
+              }
+            ]
+          },
+          {
+            "name": "values",
+            "items": [
+              {
+                "jaql": {
+                  "table": "Commerce Fact",
+                  "column": "Quantity",
+                  "dim": "[Commerce Fact.Quantity]",
+                  "datatype": "numeric",
+                  "columnTitle": "Quantity",
+                  "tableTitle": "Commerce Fact",
+                  "agg": "sum",
+                  "title": "Total Quantity",
+                  "sort": "desc",
+                  "sortDetails": {
+                    "field": 1,
+                    "dir": "desc",
+                    "sortingLastDimension": "sum",
+                    "initialized": true,
+                    "isLastApplied": true
+                  }
+                },
+                "instanceid": "114BB-D9B0-27",
+                "panel": "measures",
+                "field": {
+                  "id": "[Commerce Fact.Quantity]_sum",
+                  "index": 1
+                },
+                "format": {
+                  "mask": {
+                    "type": "number",
+                    "t": true,
+                    "b": true,
+                    "separated": true,
+                    "decimals": "auto",
+                    "isdefault": true
+                  },
+                  "color": {
+                    "type": "color"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "columns",
+            "items": []
+          },
+          {
+            "name": "filters",
+            "items": []
+          }
+        ],
+        "usedFormulasMapping": {}
+      },
+      "style": {
+        "scroll": false,
+        "pageSize": 10,
+        "automaticHeight": false,
+        "colors": {
+          "rows": true,
+          "columns": false,
+          "headers": true,
+          "members": false,
+          "totals": false
+        },
+        "narration": {
+          "enabled": false,
+          "display": "above",
+          "format": "bullets",
+          "verbosity": "medium",
+          "up_sentiment": "good",
+          "aggregation": "sum",
+          "labels": [
+            {
+              "id": "brand",
+              "title": "Brand",
+              "singular": "Brand",
+              "plural": "Brand"
+            }
+          ]
+        },
+        "rowHeight": 31
+      },
+      "instanceid": "D18C4-2CBE-62",
+      "realTimeRefreshing": false,
+      "options": {
+        "dashboardFiltersMode": "filter",
+        "selector": false,
+        "triggersDomready": true,
+        "drillToAnywhere": true,
+        "autoUpdateOnEveryChange": true
+      },
+      "dashboardid": "68dae1429e8028a69c6a41ee",
+      "viewState": {
+        "activeTab": "filters"
+      }
+    }
+  ],
+  "hierarchies": []
+}
