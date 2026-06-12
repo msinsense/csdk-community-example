@@ -1,18 +1,18 @@
-import { useEffect } from "react";
-import { DashboardById, useCustomWidgets } from "@sisense/sdk-ui";
-import { CustomTopPerformersWidget } from "../CustomTopPerformersWidget";
-import { useSisenseConnection } from "../../hooks/useSisenseConnection";
+import { useEffect } from "react"
+import { DashboardById, useCustomWidgets } from "@sisense/sdk-ui"
+import { DashboardTopPerformersWidget } from "../DashboardTopPerformersWidget"
+import { useSisenseConnection } from "../../hooks/useSisenseConnection"
 
-const HISTOGRAM_WIDGET_TYPE = "histogramwidget";
+const HISTOGRAM_WIDGET_TYPE = "histogramwidget"
 
 export function CustomWidgetTab() {
-  const { connection } = useSisenseConnection();
-  const { registerCustomWidget, unregisterCustomWidget } = useCustomWidgets();
+  const { connection } = useSisenseConnection()
+  const { registerCustomWidget, unregisterCustomWidget } = useCustomWidgets()
 
   useEffect(() => {
-    registerCustomWidget(HISTOGRAM_WIDGET_TYPE, CustomTopPerformersWidget);
-    return () => unregisterCustomWidget(HISTOGRAM_WIDGET_TYPE);
-  }, [registerCustomWidget, unregisterCustomWidget]);
+    registerCustomWidget(HISTOGRAM_WIDGET_TYPE, DashboardTopPerformersWidget)
+    return () => unregisterCustomWidget(HISTOGRAM_WIDGET_TYPE)
+  }, [registerCustomWidget, unregisterCustomWidget])
 
   if (!connection?.dashboardId) {
     return (
@@ -40,13 +40,10 @@ export function CustomWidgetTab() {
             </svg>
           </div>
 
-          <h2 className="text-lg font-semibold text-[#131F29]">
-            No Dashboard Configured
-          </h2>
+          <h2 className="text-lg font-semibold text-[#131F29]">No Dashboard Configured</h2>
           <p className="mt-2 text-sm text-slate-500">
-            To use this tab, go back to{" "}
-            <strong className="text-[#131F29]">Config</strong> and enter a
-            Dashboard ID.
+            To use this tab, go back to <strong className="text-[#131F29]">Config</strong> and enter
+            a Dashboard ID.
           </p>
 
           <div className="mt-6 bg-[#F2F4F4] px-5 py-4 text-left text-xs text-slate-600">
@@ -56,8 +53,7 @@ export function CustomWidgetTab() {
                 <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
                   1
                 </span>
-                Add a <strong>Histogram</strong> widget to any Sisense
-                dashboard.
+                Add a <strong>Histogram</strong> widget to any Sisense dashboard.
               </li>
               <li className="flex gap-2">
                 <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
@@ -69,27 +65,25 @@ export function CustomWidgetTab() {
                 <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
                   3
                 </span>
-                Paste it into the <strong>Dashboard ID</strong> field on the
-                connect screen.
+                Paste it into the <strong>Dashboard ID</strong> field on the connect screen.
               </li>
               <li className="flex gap-2">
                 <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
                   4
                 </span>
-                The Histogram widget will be replaced here by the{" "}
-                <strong>Top Performers</strong> component — a fully custom React
-                widget.
+                The Histogram widget will be replaced here by the <strong>Top Performers</strong>{" "}
+                component — a fully custom React widget.
               </li>
             </ol>
           </div>
         </div>
       </div>
-    );
+    )
   }
 
   return (
     <div className="h-full">
       <DashboardById dashboardOid={connection.dashboardId} />
     </div>
-  );
+  )
 }

@@ -1,12 +1,9 @@
-import type { QueryResultData } from "@sisense/sdk-data";
-import { useExecuteQuery } from "@sisense/sdk-ui";
-import { useMemo } from "react";
-import type {
-  IndicatorCardProps,
-  IndicatorTrend,
-} from "../components/IndicatorCard";
-import type { CountryCommerceRow } from "../components/ecommerce-report/types";
-import type { TopPerformersListProps } from "../components/TopPerformersList";
+import type { QueryResultData } from "@sisense/sdk-data"
+import { useExecuteQuery } from "@sisense/sdk-ui"
+import { useMemo } from "react"
+import type { IndicatorCardProps, IndicatorTrend } from "../components/IndicatorCard"
+import type { CountryCommerceRow } from "../components/ecommerce-report/types"
+import type { TopPerformersListProps } from "../components/TopPerformersList"
 import {
   TABLE_PAGE_SIZE,
   createCountriesOnTrackQuery,
@@ -15,8 +12,8 @@ import {
   createTopBrandsQuery,
   createTopCategoriesQuery,
   createTopCountriesQuery,
-} from "../queries/ecommerce-report-queries";
-import type { EcommerceReportOptions } from "../types/ecommerce-report-options";
+} from "../queries/ecommerce-report-queries"
+import type { EcommerceReportOptions } from "../types/ecommerce-report-options"
 import {
   formatInteger,
   formatPercent,
@@ -24,58 +21,44 @@ import {
   getDimensionText,
   getMeasureByColumnName,
   getMeasureNumberByName,
-} from "../utils/query-result";
+} from "../utils/query-result"
 
-function trendFromGrowth(
-  growth: number | undefined,
-): IndicatorTrend | undefined {
-  if (growth === undefined) return undefined;
+function trendFromGrowth(growth: number | undefined): IndicatorTrend | undefined {
+  if (growth === undefined) return undefined
   if (Math.abs(growth) < 0.5) {
-    return { kind: "neutral", label: "- No change" };
+    return { kind: "neutral", label: "- No change" }
   }
-  const sign = growth >= 0 ? "+" : "";
+  const sign = growth >= 0 ? "+" : ""
   return {
     kind: growth >= 0 ? "up" : "down",
     label: `${sign}${growth.toFixed(1)}% vs last month`,
-  };
+  }
 }
 
 function loadingCard(title: string): IndicatorCardProps {
-  return { title, value: "…", className: "animate-pulse" };
+  return { title, value: "…", className: "animate-pulse" }
 }
 
 function clampPercent(value: number | undefined): number | undefined {
-  if (value === undefined) return undefined;
-  return Math.min(100, Math.max(0, Math.round(value)));
+  if (value === undefined) return undefined
+  return Math.min(100, Math.max(0, Math.round(value)))
 }
 
-function mapCountryRows(
-  data: QueryResultData | undefined,
-): CountryCommerceRow[] {
-  if (!data?.rows?.length) return [];
+function mapCountryRows(data: QueryResultData | undefined): CountryCommerceRow[] {
+  if (!data?.rows?.length) return []
 
   return data.rows.map((row) => ({
     country: getDimensionText(data, row, "Country") ?? "Unknown",
-    totalQuantity: Math.round(
-      getMeasureByColumnName(data, row, "Quantity") ?? 0,
-    ),
-    revenueSharePercent: Math.round(
-      getMeasureByColumnName(data, row, "Revenue Share") ?? 0,
-    ),
+    totalQuantity: Math.round(getMeasureByColumnName(data, row, "Quantity") ?? 0),
+    revenueSharePercent: Math.round(getMeasureByColumnName(data, row, "Revenue Share") ?? 0),
     visitCount: Math.round(getMeasureByColumnName(data, row, "Visits") ?? 0),
-    avgQuantity: Math.round(
-      getMeasureByColumnName(data, row, "Avg Quantity") ?? 0,
-    ),
-    avgRevenue: Math.round(
-      getMeasureByColumnName(data, row, "Avg Revenue") ?? 0,
-    ),
+    avgQuantity: Math.round(getMeasureByColumnName(data, row, "Avg Quantity") ?? 0),
+    avgRevenue: Math.round(getMeasureByColumnName(data, row, "Avg Revenue") ?? 0),
     quantityAboveMedian: getBooleanFromFlag(data, row, "Above Median Quantity"),
     revenueAboveMedian: getBooleanFromFlag(data, row, "Above Median Revenue"),
     visitsAboveMedian: getBooleanFromFlag(data, row, "Above Median Visits"),
-    revenueThousands: Math.round(
-      getMeasureByColumnName(data, row, "Revenue (K)") ?? 0,
-    ),
-  }));
+    revenueThousands: Math.round(getMeasureByColumnName(data, row, "Revenue (K)") ?? 0),
+  }))
 }
 
 function sumOnTrackFlags(
@@ -83,42 +66,39 @@ function sumOnTrackFlags(
   flagColumnName: string,
   totalCountries: number,
 ): { count: number; percent: number } {
-  if (!data?.rows?.length) return { count: 0, percent: 0 };
+  if (!data?.rows?.length) return { count: 0, percent: 0 }
 
   const count = data.rows.reduce((sum, row) => {
-    const flag = getMeasureByColumnName(data, row, flagColumnName) ?? 0;
-    return sum + (flag >= 0.5 ? 1 : 0);
-  }, 0);
+    const flag = getMeasureByColumnName(data, row, flagColumnName) ?? 0
+    return sum + (flag >= 0.5 ? 1 : 0)
+  }, 0)
 
-  const denominator = totalCountries > 0 ? totalCountries : data.rows.length;
+  const denominator = totalCountries > 0 ? totalCountries : data.rows.length
 
   return {
     count,
     percent: Math.round((count / denominator) * 100),
-  };
+  }
 }
 
-function topListFromQuery(
+export function topListFromQuery(
   data: QueryResultData | undefined,
   listTitle: string,
   dimensionName: string,
 ): TopPerformersListProps {
   if (!data?.rows?.length) {
-    return { title: listTitle, items: [] };
+    return { title: listTitle, items: [] }
   }
 
-  const maxQty = getMeasureByColumnName(data, data.rows[0], "Quantity") ?? 1;
+  const maxQty = getMeasureByColumnName(data, data.rows[0], "Quantity") ?? 1
 
   return {
     title: listTitle,
     items: data.rows.map((row, index) => {
-      const qty = getMeasureByColumnName(data, row, "Quantity") ?? 0;
-      const rev = getMeasureByColumnName(data, row, "Revenue") ?? 0;
-      const sharePercent = Math.min(
-        100,
-        Math.round((qty / Math.max(maxQty, 1)) * 100),
-      );
-      const name = getDimensionText(data, row, dimensionName) ?? "—";
+      const qty = getMeasureByColumnName(data, row, "Quantity") ?? 0
+      const rev = getMeasureByColumnName(data, row, "Revenue") ?? 0
+      const sharePercent = Math.min(100, Math.round((qty / Math.max(maxQty, 1)) * 100))
+      const name = getDimensionText(data, row, dimensionName) ?? "—"
 
       return {
         rank: index + 1,
@@ -127,103 +107,63 @@ function topListFromQuery(
         value: formatInteger(qty),
         metricLabel: `${sharePercent}% of top qty`,
         metricPercent: sharePercent,
-        metricVariant:
-          sharePercent >= 85
-            ? "success"
-            : sharePercent >= 70
-              ? "warning"
-              : "danger",
-      };
+        metricVariant: sharePercent >= 85 ? "success" : sharePercent >= 70 ? "warning" : "danger",
+      }
     }),
-  };
+  }
 }
 
-export function useEcommerceReportData(
-  tablePage: number,
-  options: EcommerceReportOptions,
-) {
-  const summaryQuery = useMemo(() => createSummaryQuery(options), [options]);
+export function useEcommerceReportData(tablePage: number, options: EcommerceReportOptions) {
+  const summaryQuery = useMemo(() => createSummaryQuery(options), [options])
   const countriesTableQuery = useMemo(
     () => createCountriesTableQuery(tablePage, options),
     [tablePage, options],
-  );
-  const countriesOnTrackQuery = useMemo(
-    () => createCountriesOnTrackQuery(options),
-    [options],
-  );
-  const topCountriesQuery = useMemo(
-    () => createTopCountriesQuery(options),
-    [options],
-  );
-  const topBrandsQuery = useMemo(
-    () => createTopBrandsQuery(options),
-    [options],
-  );
-  const topCategoriesQuery = useMemo(
-    () => createTopCategoriesQuery(options),
-    [options],
-  );
+  )
+  const countriesOnTrackQuery = useMemo(() => createCountriesOnTrackQuery(options), [options])
+  const topCountriesQuery = useMemo(() => createTopCountriesQuery(options), [options])
+  const topBrandsQuery = useMemo(() => createTopBrandsQuery(options), [options])
+  const topCategoriesQuery = useMemo(() => createTopCategoriesQuery(options), [options])
 
-  const summary = useExecuteQuery(summaryQuery);
-  const countriesTable = useExecuteQuery(countriesTableQuery);
-  const countriesOnTrack = useExecuteQuery(countriesOnTrackQuery);
-  const topCountries = useExecuteQuery(topCountriesQuery);
-  const topBrands = useExecuteQuery(topBrandsQuery);
-  const topCategories = useExecuteQuery(topCategoriesQuery);
+  const summary = useExecuteQuery(summaryQuery)
+  const countriesTable = useExecuteQuery(countriesTableQuery)
+  const countriesOnTrack = useExecuteQuery(countriesOnTrackQuery)
+  const topCountries = useExecuteQuery(topCountriesQuery)
+  const topBrands = useExecuteQuery(topBrandsQuery)
+  const topCategories = useExecuteQuery(topCategoriesQuery)
 
   const paginatedCountries = useMemo(
     () => mapCountryRows(countriesTable.data),
     [countriesTable.data],
-  );
+  )
 
-  const totalCountries = getMeasureNumberByName(summary.data, "Countries") ?? 0;
+  const totalCountries = getMeasureNumberByName(summary.data, "Countries") ?? 0
 
-  const totalQuantity = getMeasureNumberByName(summary.data, "Total Quantity");
-  const totalRevenue = getMeasureNumberByName(summary.data, "Total Revenue");
-  const totalVisits = getMeasureNumberByName(summary.data, "Visits");
-  const avgQuantity = getMeasureNumberByName(summary.data, "Avg Quantity");
-  const avgRevenue = getMeasureNumberByName(summary.data, "Avg Revenue");
-  const quantityGrowth = getMeasureNumberByName(
-    summary.data,
-    "Quantity Growth",
-  );
-  const revenueGrowth = getMeasureNumberByName(summary.data, "Revenue Growth");
+  const totalQuantity = getMeasureNumberByName(summary.data, "Total Quantity")
+  const totalRevenue = getMeasureNumberByName(summary.data, "Total Revenue")
+  const totalVisits = getMeasureNumberByName(summary.data, "Visits")
+  const avgQuantity = getMeasureNumberByName(summary.data, "Avg Quantity")
+  const avgRevenue = getMeasureNumberByName(summary.data, "Avg Revenue")
+  const quantityGrowth = getMeasureNumberByName(summary.data, "Quantity Growth")
+  const revenueGrowth = getMeasureNumberByName(summary.data, "Revenue Growth")
   const visitToQuantityPercent = clampPercent(
     getMeasureNumberByName(summary.data, "Visit to Quantity"),
-  );
-  const marginPercent = clampPercent(
-    getMeasureNumberByName(summary.data, "Gross Margin"),
-  );
-  const revenuePerVisit = getMeasureNumberByName(
-    summary.data,
-    "Revenue per Visit",
-  );
-  const costToRevenuePercent = clampPercent(
-    getMeasureNumberByName(summary.data, "Cost to Revenue"),
-  );
+  )
+  const marginPercent = clampPercent(getMeasureNumberByName(summary.data, "Gross Margin"))
+  const revenuePerVisit = getMeasureNumberByName(summary.data, "Revenue per Visit")
+  const costToRevenuePercent = clampPercent(getMeasureNumberByName(summary.data, "Cost to Revenue"))
 
-  const quantityTrend = trendFromGrowth(quantityGrowth);
-  const revenueTrend = trendFromGrowth(revenueGrowth);
+  const quantityTrend = trendFromGrowth(quantityGrowth)
+  const revenueTrend = trendFromGrowth(revenueGrowth)
 
   const onTrackByQuantity = useMemo(
-    () =>
-      sumOnTrackFlags(
-        countriesOnTrack.data,
-        "Above Median Quantity",
-        totalCountries,
-      ),
+    () => sumOnTrackFlags(countriesOnTrack.data, "Above Median Quantity", totalCountries),
     [countriesOnTrack.data, totalCountries],
-  );
+  )
 
   const onTrackByRevenue = useMemo(
-    () =>
-      sumOnTrackFlags(
-        countriesOnTrack.data,
-        "Above Median Revenue",
-        totalCountries,
-      ),
+    () => sumOnTrackFlags(countriesOnTrack.data, "Above Median Revenue", totalCountries),
     [countriesOnTrack.data, totalCountries],
-  );
+  )
 
   const commerceTotalsIndicators: IndicatorCardProps[] = useMemo(() => {
     if (summary.isLoading) {
@@ -231,10 +171,10 @@ export function useEcommerceReportData(
         loadingCard("Total Quantity"),
         loadingCard("Total Revenue"),
         loadingCard("Total Visits"),
-      ];
+      ]
     }
     if (summary.isError) {
-      const err = { kind: "unavailable" as const, label: "Query failed" };
+      const err = { kind: "unavailable" as const, label: "Query failed" }
       return [
         {
           title: "Total Quantity",
@@ -244,7 +184,7 @@ export function useEcommerceReportData(
         },
         { title: "Total Revenue", value: "N/A", variant: "neutral" },
         { title: "Total Visits", value: "N/A", variant: "neutral" },
-      ];
+      ]
     }
 
     return [
@@ -269,7 +209,7 @@ export function useEcommerceReportData(
         progress: visitToQuantityPercent,
         trend: quantityTrend,
       },
-    ];
+    ]
   }, [
     summary.isLoading,
     summary.isError,
@@ -280,7 +220,7 @@ export function useEcommerceReportData(
     marginPercent,
     quantityTrend,
     revenueTrend,
-  ]);
+  ])
 
   const commerceAveragesIndicators: IndicatorCardProps[] = useMemo(() => {
     if (summary.isLoading) {
@@ -288,14 +228,14 @@ export function useEcommerceReportData(
         loadingCard("Avg. Quantity"),
         loadingCard("Avg. Revenue"),
         loadingCard("Gross margin %"),
-      ];
+      ]
     }
     if (summary.isError) {
       return [
         { title: "Avg. Quantity", value: "N/A", variant: "neutral" },
         { title: "Avg. Revenue", value: "N/A", variant: "neutral" },
         { title: "Gross margin %", value: "N/A", variant: "neutral" },
-      ];
+      ]
     }
 
     return [
@@ -315,16 +255,12 @@ export function useEcommerceReportData(
       },
       {
         title: "Gross margin %",
-        value:
-          marginPercent !== undefined ? formatPercent(marginPercent) : "N/A",
-        variant:
-          marginPercent !== undefined && marginPercent < 40
-            ? "danger"
-            : "warning",
+        value: marginPercent !== undefined ? formatPercent(marginPercent) : "N/A",
+        variant: marginPercent !== undefined && marginPercent < 40 ? "danger" : "warning",
         progress: marginPercent,
         trend: revenueTrend,
       },
-    ];
+    ]
   }, [
     summary.isLoading,
     summary.isError,
@@ -334,7 +270,7 @@ export function useEcommerceReportData(
     visitToQuantityPercent,
     quantityTrend,
     revenueTrend,
-  ]);
+  ])
 
   const growthIndicators: IndicatorCardProps[] = useMemo(() => {
     if (summary.isLoading) {
@@ -343,7 +279,7 @@ export function useEcommerceReportData(
         loadingCard("Revenue growth (MoM)"),
         loadingCard("Revenue per visit"),
         loadingCard("Cost to revenue ratio"),
-      ];
+      ]
     }
 
     return [
@@ -355,9 +291,7 @@ export function useEcommerceReportData(
             : "N/A",
         variant: (quantityGrowth ?? 0) < 0 ? "danger" : "warning",
         progress:
-          quantityGrowth !== undefined
-            ? Math.min(100, Math.abs(quantityGrowth))
-            : undefined,
+          quantityGrowth !== undefined ? Math.min(100, Math.abs(quantityGrowth)) : undefined,
         trend: quantityTrend,
       },
       {
@@ -367,35 +301,24 @@ export function useEcommerceReportData(
             ? `${revenueGrowth >= 0 ? "+" : ""}${revenueGrowth.toFixed(1)}%`
             : "N/A",
         variant: (revenueGrowth ?? 0) < 0 ? "danger" : "warning",
-        progress:
-          revenueGrowth !== undefined
-            ? Math.min(100, Math.abs(revenueGrowth))
-            : undefined,
+        progress: revenueGrowth !== undefined ? Math.min(100, Math.abs(revenueGrowth)) : undefined,
         trend: revenueTrend,
       },
       {
         title: "Revenue per visit",
-        value:
-          revenuePerVisit !== undefined
-            ? formatInteger(revenuePerVisit)
-            : "N/A",
+        value: revenuePerVisit !== undefined ? formatInteger(revenuePerVisit) : "N/A",
         variant: "warning",
         trend: revenueTrend,
       },
       {
         title: "Cost to revenue ratio",
-        value:
-          costToRevenuePercent !== undefined
-            ? formatPercent(costToRevenuePercent)
-            : "N/A",
+        value: costToRevenuePercent !== undefined ? formatPercent(costToRevenuePercent) : "N/A",
         variant:
-          costToRevenuePercent !== undefined && costToRevenuePercent > 60
-            ? "danger"
-            : "warning",
+          costToRevenuePercent !== undefined && costToRevenuePercent > 60 ? "danger" : "warning",
         progress: costToRevenuePercent,
         trend: revenueTrend,
       },
-    ];
+    ]
   }, [
     summary.isLoading,
     quantityGrowth,
@@ -404,26 +327,22 @@ export function useEcommerceReportData(
     costToRevenuePercent,
     quantityTrend,
     revenueTrend,
-  ]);
+  ])
 
   const topPerformersLists: TopPerformersListProps[] = useMemo(() => {
-    if (
-      topCountries.isLoading ||
-      topBrands.isLoading ||
-      topCategories.isLoading
-    ) {
+    if (topCountries.isLoading || topBrands.isLoading || topCategories.isLoading) {
       return [
         { title: "Country", items: [] },
         { title: "Brand", items: [] },
         { title: "Category", items: [] },
-      ];
+      ]
     }
 
     return [
       topListFromQuery(topCountries.data, "Country", "Country"),
       topListFromQuery(topBrands.data, "Brand", "Brand"),
       topListFromQuery(topCategories.data, "Category", "Category"),
-    ];
+    ]
   }, [
     topCountries.isLoading,
     topBrands.isLoading,
@@ -431,7 +350,7 @@ export function useEcommerceReportData(
     topCountries.data,
     topBrands.data,
     topCategories.data,
-  ]);
+  ])
 
   const onTrackCards = useMemo(() => {
     if (countriesOnTrack.isLoading) {
@@ -452,7 +371,7 @@ export function useEcommerceReportData(
           progressPercentLabel: "",
           variant: "danger" as const,
         },
-      ];
+      ]
     }
 
     return [
@@ -472,13 +391,8 @@ export function useEcommerceReportData(
         progressPercentLabel: formatPercent(onTrackByRevenue.percent),
         variant: "danger" as const,
       },
-    ];
-  }, [
-    countriesOnTrack.isLoading,
-    totalCountries,
-    onTrackByQuantity,
-    onTrackByRevenue,
-  ]);
+    ]
+  }, [countriesOnTrack.isLoading, totalCountries, onTrackByQuantity, onTrackByRevenue])
 
   const isLoading =
     summary.isLoading ||
@@ -486,7 +400,7 @@ export function useEcommerceReportData(
     countriesOnTrack.isLoading ||
     topCountries.isLoading ||
     topBrands.isLoading ||
-    topCategories.isLoading;
+    topCategories.isLoading
 
   return {
     totalCountries,
@@ -499,5 +413,5 @@ export function useEcommerceReportData(
     tableTotalItems: totalCountries,
     tablePageSize: TABLE_PAGE_SIZE,
     isLoading,
-  };
+  }
 }

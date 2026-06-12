@@ -8,12 +8,13 @@ A community demo app showing how to build custom analytics components with the [
 
 ## What it does
 
-The app has two tabs:
-
-- **ECommerce Report** — a fully custom analytics dashboard built with Compose SDK components: KPI indicator cards, on-track country summaries, top performers list, and a paginated data table. All data comes from the *Sample ECommerce* ElasticCube via `useExecuteQuery`.
-- **Custom Widget** — demonstrates replacing a native Sisense dashboard widget (a Histogram) with a custom Compose SDK component (Top Performers). Requires a Dashboard ID to enable.
-
 The app boots with a **Connect screen** where users enter their Sisense URL and API token at runtime — no build-time `.env` required.
+
+It has two tabs:
+
+- **ECommerce Report** — a fully custom analytics dashboard built with Compose SDK components: KPI indicator cards, on-track country summaries, a paginated data table, and a **Top Performers section built entirely with Custom Widgets**. Each of the three performer panels (Country, Brand, Category) is an independent `Widget` instance registered via `useCustomWidgets` and powered by `useExecuteCustomWidgetQuery`.
+
+- **Custom Widget** — demonstrates replacing a native Sisense dashboard widget (a Histogram) with `DashboardTopPerformersWidget`, registered under the `"histogramwidget"` type. Requires a Dashboard ID to enable.
 
 ---
 
@@ -61,30 +62,127 @@ Find the ID in the Sisense URL: `.../dashboards/<dashboard-id>`.
 ```
 src/
 ├── pages/
-│   ├── ConnectScreen.tsx       # Runtime login — collects URL, token, dashboard ID
-│   └── Dashboard.tsx           # Tab shell (ECommerce Report + Custom Widget)
-├── components/                 # Reusable UI components
-│   ├── IndicatorCard.tsx        # KPI card — the core custom widget pattern
-│   ├── IndicatorSection.tsx
-│   ├── TopPerformersSection.tsx
+│   ├── ConnectScreen.tsx        # Runtime login — collects URL, token, dashboard ID
+│   └── Dashboard.tsx            # Tab shell (ECommerce Report + Custom Widget)
+├── components/
+│   ├── CustomTopPerformersWidget.tsx      # Report tab widget — named column access via topListFromQuery
+│   ├── DashboardTopPerformersWidget.tsx   # Dashboard widget — positional cell access, works with any widget shape
+│   ├── TopPerformersList.tsx              # Renders one ranked list panel
+│   ├── TopPerformerItem.tsx               # Single ranked row with progress bar
+│   ├── TopPerformersSection.tsx           # Wrapper rendering three TopPerformersList panels
+│   ├── IndicatorCard.tsx              # KPI card
+│   ├── IndicatorSection.tsx           # Grid of IndicatorCards
+│   ├── OnTrackCountriesSection.tsx
+│   ├── OnTrackSummaryCard.tsx
 │   ├── CountryCommerceTableSection.tsx
-│   ├── ecommerce-report/        # Column definitions + row types for the data table
+│   ├── ReportControls.tsx
+│   ├── SectionHeading.tsx
+│   ├── ecommerce-report/              # Column definitions + row types for the data table
 │   └── tabs/
-│       ├── ReportTab.tsx
-│       └── CustomWidgetTab.tsx
+│       ├── ReportTab.tsx              # ECommerce Report tab
+│       └── CustomWidgetTab.tsx        # Custom Widget tab (DashboardById)
 ├── hooks/
-│   ├── useSisenseConnection.tsx # Connection state (URL, token, dashboard ID)
-│   └── useEcommerceReportData.ts # All CSDK query orchestration
+│   ├── useSisenseConnection.tsx       # Connection state (URL, token, dashboard ID)
+│   └── useEcommerceReportData.ts      # CSDK query orchestration for the report tab
 ├── queries/
-│   ├── ecommerce-report-queries.ts   # Query builders
-│   └── report-filter-builders.ts    # Date-range & filter helpers
+│   ├── ecommerce-report-queries.ts    # Query builders
+│   └── report-filter-builders.ts     # Date-range & filter helpers
 ├── data-models/
-│   └── sample-ecommerce.ts     # CSDK dimension/attribute definitions
+│   └── sample-ecommerce.ts           # CSDK dimension/attribute definitions
 ├── types/
 │   └── ecommerce-report-options.ts
 └── utils/
-    ├── query-result.ts         # Helpers for parsing QueryResultData
-    └── tailwind.helper.ts      # cn() = clsx + tailwind-merge
+    ├── query-result.ts               # Helpers for parsing QueryResultData
+    └── tailwind.helper.ts            # cn() = clsx + tailwind-merge
+```
+
+---
+
+## Custom Widget pattern
+
+This project uses two separate custom widget components, each suited to how it receives data.
+
+---
+
+### `CustomTopPerformersWidget` — ECommerce Report tab
+
+Used inside `ReportTab`. We control the `dataOptions`, so we can use **named column access**.
+
+Each ranked list (Country, Brand, Category) is a separate `Widget` instance. Dimensions, measures, and the `topRanking` filter are explicitly passed as props:
+
+```tsx
+// ReportTab.tsx — register once
+const { registerCustomWidget } = useCustomWidgets()
+registerCustomWidget("topperformers", CustomTopPerformersWidget)
+
+// One Widget per dimension
+<Widget
+  widgetType="custom"
+  customWidgetType="topperformers"
+  dataSource={DM.DataSource}
+  filters={[
+    ...buildReportFilters(reportOptions),
+    filterFactory.topRanking(dim, qty, reportOptions.topPerformersCount),
+  ]}
+  dataOptions={{
+    dimensions: [{ column: dim }],
+    value: [
+      { column: measureFactory.sum(DM.Commerce.Quantity, "Quantity"), name: "Quantity" },
+      { column: measureFactory.sum(DM.Commerce.Revenue, "Revenue"), name: "Revenue" },
+    ],
+  }}
+  styleOptions={{ topCount: reportOptions.topPerformersCount }}
+/>
+```
+
+The component reads dimension name and top count from props, then looks up columns by name:
+
+```tsx
+export const CustomTopPerformersWidget: CustomWidgetComponent = (props) => {
+  const { data, isLoading, isError } = useExecuteCustomWidgetQuery(props)
+
+  const dimName = (props.dataOptions["dimensions"]?.[0]?.column as Attribute)?.name ?? ""
+  const topCount = (props.styleOptions?.topCount as number) ?? 5
+  const list = topListFromQuery(data, dimName, dimName) // named column lookup
+
+  return (
+    <LoadingOverlay isVisible={isLoading || !data}>
+      <TopPerformersList title={dimName} items={list.items.slice(0, topCount)} />
+    </LoadingOverlay>
+  )
+}
+```
+
+---
+
+### `DashboardTopPerformersWidget` — Custom Widget tab
+
+Used inside `CustomWidgetTab` to replace a Histogram widget in a live Sisense dashboard loaded via `DashboardById`. The dashboard supplies its own `dataOptions` shape, so we cannot rely on known column names — instead we use **positional cell access**, mirroring the pattern from the Compose SDK heatmap example:
+
+```tsx
+// CustomWidgetTab.tsx
+registerCustomWidget("histogramwidget", DashboardTopPerformersWidget)
+```
+
+```tsx
+export const DashboardTopPerformersWidget: CustomWidgetComponent = (props) => {
+  const { data, isLoading, isError } = useExecuteCustomWidgetQuery(props)
+
+  const dimName = data?.columns[0]?.name ?? ""
+
+  const items = data?.rows.map((row, index) => {
+    const name = row[0]?.text ?? String(row[0]?.data ?? "—")
+    const qty  = Number(row[1]?.data) || 0   // first measure
+    const rev  = Number(row[2]?.data) || 0   // second measure (if present)
+    // ...
+  })
+
+  return (
+    <LoadingOverlay isVisible={isLoading || !data}>
+      <TopPerformersList title={dimName} items={items} />
+    </LoadingOverlay>
+  )
+}
 ```
 
 ---
@@ -107,6 +205,10 @@ pnpm lint      # Run ESLint
 3. Execute it in `useEcommerceReportData` via `useExecuteQuery()`
 4. Parse the result with helpers from `src/utils/query-result.ts`
 
-## Adding a new indicator card
+## Adding a new Custom Widget
 
-Render `<IndicatorCard>` inside an `<IndicatorSection>`. Pass `variant` (`emerald | amber | red | sky | slate`) for the color theme. The card handles loading and error states automatically.
+1. Create a component typed as `CustomWidgetComponent` in `src/components/`
+2. Call `useExecuteCustomWidgetQuery(props)` to run the data query
+3. Read any extra config from `props.dataOptions` or `props.styleOptions`
+4. Register it with `registerCustomWidget("your-type", YourWidget)` before rendering
+5. Mount it with `<Widget widgetType="custom" customWidgetType="your-type" ... />`

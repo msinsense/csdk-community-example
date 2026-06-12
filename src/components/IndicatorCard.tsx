@@ -1,40 +1,32 @@
-import type React from "react";
-import { cn } from "../utils/tailwind.helper";
+import type React from "react"
+import { cn } from "../utils/tailwind.helper"
 
-export type IndicatorVariant =
-  | "success"
-  | "warning"
-  | "danger"
-  | "neutral"
-  | "info";
+export type IndicatorVariant = "success" | "warning" | "danger" | "neutral" | "info"
 
-export type TrendKind = "up" | "down" | "neutral" | "unavailable";
+export type TrendKind = "up" | "down" | "neutral" | "unavailable"
 
 export interface IndicatorTrend {
-  kind: TrendKind;
-  label: string;
+  kind: TrendKind
+  label: string
 }
 
 export interface IndicatorCardProps {
-  title: string;
-  value: string;
-  variant?: IndicatorVariant;
+  title: string
+  value: string
+  variant?: IndicatorVariant
   /** 0–100; omit to hide the progress bar */
-  progress?: number;
-  progressMinLabel?: string;
-  progressMaxLabel?: string;
+  progress?: number
+  progressMinLabel?: string
+  progressMaxLabel?: string
   /** Shown above the progress bar on the right (e.g. "57%") */
-  progressPercentLabel?: string;
+  progressPercentLabel?: string
   /** Secondary line under the main value (e.g. "of 30 total countries") */
-  subtitle?: string;
-  trend?: IndicatorTrend;
-  className?: string;
+  subtitle?: string
+  trend?: IndicatorTrend
+  className?: string
 }
 
-const variantTokens: Record<
-  IndicatorVariant,
-  { border: string; bar: string; percent: string }
-> = {
+const variantTokens: Record<IndicatorVariant, { border: string; bar: string; percent: string }> = {
   success: {
     border: "border-t-emerald-500",
     bar: "bg-emerald-500",
@@ -60,10 +52,10 @@ const variantTokens: Record<
     bar: "bg-sky-500",
     percent: "text-sky-600",
   },
-};
+}
 
 function TrendBadge({ trend }: { trend: IndicatorTrend }) {
-  const base = "inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium";
+  const base = "inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium"
 
   if (trend.kind === "up") {
     return (
@@ -73,37 +65,25 @@ function TrendBadge({ trend }: { trend: IndicatorTrend }) {
         </svg>
         {trend.label}
       </span>
-    );
+    )
   }
 
   if (trend.kind === "down") {
     return (
       <span className={cn(base, "bg-rose-50 text-rose-800")}>
-        <svg
-          className="size-2.5 shrink-0 rotate-180"
-          viewBox="0 0 8 8"
-          aria-hidden
-        >
+        <svg className="size-2.5 shrink-0 rotate-180" viewBox="0 0 8 8" aria-hidden>
           <path fill="currentColor" d="M4 1.5 7.5 6H.5L4 1.5z" />
         </svg>
         {trend.label}
       </span>
-    );
+    )
   }
 
   if (trend.kind === "unavailable") {
-    return (
-      <span className={cn(base, "bg-slate-100 text-slate-500")}>
-        {trend.label}
-      </span>
-    );
+    return <span className={cn(base, "bg-slate-100 text-slate-500")}>{trend.label}</span>
   }
 
-  return (
-    <span className={cn(base, "bg-slate-100 text-slate-600")}>
-      {trend.label}
-    </span>
-  );
+  return <span className={cn(base, "bg-slate-100 text-slate-600")}>{trend.label}</span>
 }
 
 export const IndicatorCard: React.FC<IndicatorCardProps> = ({
@@ -118,12 +98,10 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
   trend,
   className,
 }) => {
-  const tokens = variantTokens[variant];
-  const clamped =
-    progress === undefined ? undefined : Math.min(100, Math.max(0, progress));
+  const tokens = variantTokens[variant]
+  const clamped = progress === undefined ? undefined : Math.min(100, Math.max(0, progress))
 
-  const showProgressLabels =
-    progressMinLabel !== undefined || progressMaxLabel !== undefined;
+  const showProgressLabels = progressMinLabel !== undefined || progressMaxLabel !== undefined
 
   return (
     <div
@@ -137,9 +115,7 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
       <p className="font-poppins text-xs font-semibold tracking-widest text-[#131F29]/50 uppercase">
         {title}
       </p>
-      <p className="mt-1.5 text-3xl font-bold tracking-tight text-[#131F29]">
-        {value}
-      </p>
+      <p className="mt-1.5 text-3xl font-bold tracking-tight text-[#131F29]">{value}</p>
       {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
 
       {clamped !== undefined && (
@@ -181,9 +157,9 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
         </div>
       )}
     </div>
-  );
-};
+  )
+}
 
 /** @deprecated Use IndicatorCard */
-export const CustomIndicator = IndicatorCard;
-export type ICustomIndicatorProps = IndicatorCardProps;
+export const CustomIndicator = IndicatorCard
+export type ICustomIndicatorProps = IndicatorCardProps

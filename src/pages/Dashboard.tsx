@@ -1,15 +1,15 @@
-import { useState } from "react";
-import { useSisenseConnection } from "../hooks/useSisenseConnection";
-import { ReportHeader } from "../components/ReportHeader";
-import { cn } from "../utils/tailwind.helper";
-import { ReportTab } from "../components/tabs/ReportTab";
-import { CustomWidgetTab } from "../components/tabs/CustomWidgetTab";
+import { useState } from "react"
+import { useSisenseConnection } from "../hooks/useSisenseConnection"
+import { ReportHeader } from "../components/ReportHeader"
+import { cn } from "../utils/tailwind.helper"
+import { ReportTab } from "../components/tabs/ReportTab"
+import { CustomWidgetTab } from "../components/tabs/CustomWidgetTab"
 
-type Tab = "report" | "custom-widget";
+type Tab = "report" | "custom-widget"
 
 export function Dashboard({ onConfig }: { onConfig: () => void }) {
-  const { connection } = useSisenseConnection();
-  const [activeTab, setActiveTab] = useState<Tab>("report");
+  const { connection } = useSisenseConnection()
+  const [activeTab, setActiveTab] = useState<Tab>("report")
 
   const tabs: { id: Tab; label: string; disabled?: boolean }[] = [
     { id: "report", label: "ECommerce Report" },
@@ -18,7 +18,7 @@ export function Dashboard({ onConfig }: { onConfig: () => void }) {
       label: "Custom Widget",
       disabled: !connection?.dashboardId,
     },
-  ];
+  ]
 
   return (
     <div className="min-h-screen bg-[#F2F4F4]">
@@ -61,5 +61,5 @@ export function Dashboard({ onConfig }: { onConfig: () => void }) {
       {activeTab === "report" && <ReportTab />}
       {activeTab === "custom-widget" && <CustomWidgetTab />}
     </div>
-  );
+  )
 }
