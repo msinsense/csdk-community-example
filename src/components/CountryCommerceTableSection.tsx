@@ -1,4 +1,5 @@
 import { cn } from "../utils/tailwind.helper"
+import { slugify } from "../utils/a11y"
 import { ReportDataTable, type ReportTableColumn } from "./ReportDataTable"
 import { SectionHeading } from "./SectionHeading"
 import { TablePagination, type TablePaginationProps } from "./TablePagination"
@@ -22,10 +23,17 @@ export function CountryCommerceTableSection<T>({
   pagination,
   className,
 }: CountryCommerceTableSectionProps<T>) {
+  const headingId = `${slugify(sectionTitle)}-heading`
+
   return (
-    <section className={cn(className)}>
-      <SectionHeading title={sectionTitle} subtitle={sectionSubtitle} />
-      <ReportDataTable columns={columns} data={data} getRowKey={getRowKey} />
+    <section aria-labelledby={headingId} className={cn(className)}>
+      <SectionHeading id={headingId} title={sectionTitle} subtitle={sectionSubtitle} />
+      <ReportDataTable
+        columns={columns}
+        data={data}
+        getRowKey={getRowKey}
+        ariaLabel={`${sectionTitle}: ${sectionSubtitle}`}
+      />
       <TablePagination {...pagination} />
     </section>
   )

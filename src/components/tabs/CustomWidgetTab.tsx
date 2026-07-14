@@ -1,26 +1,40 @@
-import { useEffect } from "react"
 import { DashboardById, useCustomWidgets } from "@sisense/sdk-ui"
 import { DashboardTopPerformersWidget } from "../DashboardTopPerformersWidget"
 import { useSisenseConnection } from "../../hooks/useSisenseConnection"
+import { useHighContrast } from "../../hooks/useHighContrast"
+import { cn } from "../../utils/tailwind.helper"
 
 const HISTOGRAM_WIDGET_TYPE = "histogramwidget"
 
 export function CustomWidgetTab() {
   const { connection } = useSisenseConnection()
-  const { registerCustomWidget, unregisterCustomWidget } = useCustomWidgets()
+  const { enabled: highContrast } = useHighContrast()
+  const { registerCustomWidget } = useCustomWidgets()
 
-  useEffect(() => {
-    registerCustomWidget(HISTOGRAM_WIDGET_TYPE, DashboardTopPerformersWidget)
-    return () => unregisterCustomWidget(HISTOGRAM_WIDGET_TYPE)
-  }, [registerCustomWidget, unregisterCustomWidget])
+  registerCustomWidget(HISTOGRAM_WIDGET_TYPE, DashboardTopPerformersWidget)
 
   if (!connection?.dashboardId) {
+    const stepBadge = cn(
+      "mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full text-[9px] font-bold",
+      highContrast ? "border border-black bg-white text-black" : "bg-[#1DE4EB]/20 text-[#1DE4EB]",
+    )
+
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <div className="border border-[#1DE4EB]/30 bg-white px-8 py-10 shadow-sm">
-          <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-[#94F5F0]/20">
+        <div
+          className={cn(
+            "border bg-white px-8 py-10 shadow-sm",
+            highContrast ? "border-black" : "border-[#1DE4EB]/30",
+          )}
+        >
+          <div
+            className={cn(
+              "mx-auto mb-4 flex size-12 items-center justify-center rounded-full",
+              highContrast ? "border border-black bg-white" : "bg-[#94F5F0]/20",
+            )}
+          >
             <svg
-              className="size-6 text-[#1DE4EB]"
+              className={cn("size-6", highContrast ? "text-black" : "text-[#1DE4EB]")}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -40,38 +54,46 @@ export function CustomWidgetTab() {
             </svg>
           </div>
 
-          <h2 className="text-lg font-semibold text-[#131F29]">No Dashboard Configured</h2>
-          <p className="mt-2 text-sm text-slate-500">
-            To use this tab, go back to <strong className="text-[#131F29]">Config</strong> and enter
-            a Dashboard ID.
+          <h2
+            className={cn("text-lg font-semibold", highContrast ? "text-black" : "text-[#131F29]")}
+          >
+            No Dashboard Configured
+          </h2>
+          <p className={cn("mt-2 text-sm", highContrast ? "text-black" : "text-slate-500")}>
+            To use this tab, go back to{" "}
+            <strong className={highContrast ? "text-black" : "text-[#131F29]"}>Config</strong> and
+            enter a Dashboard ID.
           </p>
 
-          <div className="mt-6 bg-[#F2F4F4] px-5 py-4 text-left text-xs text-slate-600">
-            <p className="font-semibold text-[#131F29]">How this works</p>
+          <div
+            className={cn(
+              "mt-6 px-5 py-4 text-left text-xs",
+              highContrast
+                ? "border border-black bg-white text-black"
+                : "bg-[#F2F4F4] text-slate-600",
+            )}
+          >
+            <p className={cn("font-semibold", highContrast ? "text-black" : "text-[#131F29]")}>
+              How this works
+            </p>
             <ol className="mt-2 space-y-1.5">
               <li className="flex gap-2">
-                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
-                  1
-                </span>
+                <span className={stepBadge}>1</span>
                 Add a <strong>Histogram</strong> widget to any Sisense dashboard.
               </li>
               <li className="flex gap-2">
-                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
-                  2
-                </span>
+                <span className={stepBadge}>2</span>
                 Copy the dashboard OID from the Sisense URL.
               </li>
               <li className="flex gap-2">
-                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
-                  3
-                </span>
+                <span className={stepBadge}>3</span>
                 Paste it into the <strong>Dashboard ID</strong> field on the connect screen.
               </li>
               <li className="flex gap-2">
-                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[9px] font-bold text-[#1DE4EB]">
-                  4
-                </span>
-                The Histogram widget will be replaced here by the <strong>Top Performers</strong>{" "}
+                <span className={stepBadge}>4</span>
+                The Histogram widget will be replaced here by the <strong>
+                  Top Performers
+                </strong>{" "}
                 component — a fully custom React widget.
               </li>
             </ol>

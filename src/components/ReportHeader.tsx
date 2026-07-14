@@ -1,5 +1,6 @@
-import type React from "react";
-import { cn } from "../utils/tailwind.helper";
+import type React from "react"
+import { cn } from "../utils/tailwind.helper"
+import { HighContrastButton } from "./HighContrastButton"
 
 const SisenseLogo = () => (
   <svg
@@ -15,7 +16,7 @@ const SisenseLogo = () => (
       d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"
     />
   </svg>
-);
+)
 
 const GearIcon = () => (
   <svg className="size-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
@@ -25,17 +26,18 @@ const GearIcon = () => (
       clipRule="evenodd"
     />
   </svg>
-);
+)
 
 export interface ReportHeaderProps {
-  title: string;
-  totalCountries?: number;
-  description?: string;
-  periodLabel?: string;
-  periodValue?: string;
-  onPeriodClick?: () => void;
-  onConfig?: () => void;
-  className?: string;
+  title: string
+  totalCountries?: number
+  description?: string
+  periodLabel?: string
+  periodValue?: string
+  onPeriodClick?: () => void
+  onConfig?: () => void
+  highContrastEnabled?: boolean
+  className?: string
 }
 
 export const ReportHeader: React.FC<ReportHeaderProps> = ({
@@ -46,32 +48,57 @@ export const ReportHeader: React.FC<ReportHeaderProps> = ({
   periodValue = "Year-to-date",
   onPeriodClick,
   onConfig,
+  highContrastEnabled = false,
   className,
 }) => {
   return (
-    <header className={cn("bg-[#131F29] text-white", className)}>
+    <header
+      className={cn(
+        highContrastEnabled ? "bg-black text-white" : "bg-[#131F29] text-white",
+        className,
+      )}
+    >
       {/* Top bar — brand identity + config */}
-      <div className="flex items-center justify-between border-b border-white/10 px-6 py-3">
+      <div
+        className={cn(
+          "flex items-center justify-between border-b px-6 py-3",
+          highContrastEnabled ? "border-white/40" : "border-white/10",
+        )}
+      >
         <div className="flex items-center gap-2.5">
           <SisenseLogo />
-          <span className="font-poppins text-sm font-semibold tracking-tight">
-            Sisense
-          </span>
-          <span className="bg-[#1DE4EB]/15 px-2 py-0.5 text-[10px] font-medium text-[#94F5F0]">
+          <span className="font-poppins text-sm font-semibold tracking-tight">Sisense</span>
+          <span
+            className={cn(
+              "px-2 py-0.5 text-[10px] font-medium",
+              highContrastEnabled
+                ? "border border-white text-white"
+                : "bg-[#1DE4EB]/15 text-[#94F5F0]",
+            )}
+          >
             Compose SDK Demo
           </span>
         </div>
 
-        {onConfig && (
-          <button
-            type="button"
-            onClick={onConfig}
-            className="flex items-center gap-1.5 border border-[#1DE4EB]/30 bg-[#1DE4EB]/10 px-3 py-1.5 text-xs font-medium text-[#94F5F0] transition-colors hover:bg-[#1DE4EB]/20 hover:text-white"
-          >
-            <GearIcon />
-            Config
-          </button>
-        )}
+        <div className="flex items-center gap-2">
+          <HighContrastButton />
+
+          {onConfig && (
+            <button
+              type="button"
+              onClick={onConfig}
+              className={cn(
+                "flex items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors",
+                highContrastEnabled
+                  ? "border-white text-white hover:bg-white hover:text-black"
+                  : "border-[#1DE4EB]/30 bg-[#1DE4EB]/10 text-[#94F5F0] hover:bg-[#1DE4EB]/20 hover:text-white",
+              )}
+            >
+              <GearIcon />
+              Config
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Main header — title + period */}
@@ -81,12 +108,19 @@ export const ReportHeader: React.FC<ReportHeaderProps> = ({
             {title}
           </h1>
           {totalCountries !== undefined && (
-            <p className="mt-2 text-sm text-slate-300">
+            <p
+              className={cn("mt-2 text-sm", highContrastEnabled ? "text-white" : "text-slate-300")}
+            >
               Total Countries: {totalCountries}
             </p>
           )}
           {description && (
-            <p className="mt-1 text-sm italic text-[#94F5F0]/70">
+            <p
+              className={cn(
+                "mt-1 text-sm italic",
+                highContrastEnabled ? "text-white" : "text-[#94F5F0]/70",
+              )}
+            >
               {description}
             </p>
           )}
@@ -99,23 +133,32 @@ export const ReportHeader: React.FC<ReportHeaderProps> = ({
           onKeyDown={
             onPeriodClick
               ? (e) => {
-                  if (e.key === "Enter" || e.key === " ") onPeriodClick();
+                  if (e.key === "Enter" || e.key === " ") onPeriodClick()
                 }
               : undefined
           }
           className={cn(
-            "shrink-0 border border-[#1DE4EB]/20 bg-[#1DE4EB]/5 px-5 py-3 text-left transition-colors",
-            onPeriodClick && "cursor-pointer hover:bg-[#1DE4EB]/10",
+            "shrink-0 border px-5 py-3 text-left transition-colors",
+            highContrastEnabled ? "border-white bg-black" : "border-[#1DE4EB]/20 bg-[#1DE4EB]/5",
+            onPeriodClick &&
+              (highContrastEnabled
+                ? "cursor-pointer hover:bg-white/10"
+                : "cursor-pointer hover:bg-[#1DE4EB]/10"),
           )}
         >
-          <p className="text-[10px] font-semibold tracking-widest text-[#94F5F0]">
+          <p
+            className={cn(
+              "text-[10px] font-semibold tracking-widest",
+              highContrastEnabled ? "text-white" : "text-[#94F5F0]",
+            )}
+          >
             {periodLabel}
           </p>
           <p className="mt-0.5 flex items-center gap-2 text-base font-semibold text-white">
             {periodValue}
             {onPeriodClick && (
               <svg
-                className="size-4 text-[#94F5F0]"
+                className={cn("size-4", highContrastEnabled ? "text-white" : "text-[#94F5F0]")}
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden
@@ -132,7 +175,7 @@ export const ReportHeader: React.FC<ReportHeaderProps> = ({
       </div>
 
       {/* Aquabyte accent rule */}
-      <div className="h-0.5 bg-[#1DE4EB]" />
+      <div className={cn("h-0.5", highContrastEnabled ? "bg-white" : "bg-[#1DE4EB]")} />
     </header>
-  );
-};
+  )
+}

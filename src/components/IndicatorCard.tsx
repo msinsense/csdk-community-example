@@ -1,5 +1,6 @@
 import type React from "react"
 import { cn } from "../utils/tailwind.helper"
+import { useHighContrast } from "../hooks/useHighContrast"
 
 export type IndicatorVariant = "success" | "warning" | "danger" | "neutral" | "info"
 
@@ -54,12 +55,53 @@ const variantTokens: Record<IndicatorVariant, { border: string; bar: string; per
   },
 }
 
+// Darker shades of the same hues, chosen so bars/borders/text clear WCAG
+// AA contrast (>= 4.5:1 text, >= 3:1 non-text) against a white card.
+const highContrastVariantTokens: Record<
+  IndicatorVariant,
+  { border: string; bar: string; percent: string }
+> = {
+  success: {
+    border: "border-t-emerald-800",
+    bar: "bg-emerald-800",
+    percent: "text-emerald-900",
+  },
+  warning: {
+    border: "border-t-amber-800",
+    bar: "bg-amber-800",
+    percent: "text-amber-900",
+  },
+  danger: {
+    border: "border-t-red-800",
+    bar: "bg-red-800",
+    percent: "text-red-900",
+  },
+  neutral: {
+    border: "border-t-slate-700",
+    bar: "bg-slate-700",
+    percent: "text-slate-900",
+  },
+  info: {
+    border: "border-t-sky-800",
+    bar: "bg-sky-800",
+    percent: "text-sky-900",
+  },
+}
+
 function TrendBadge({ trend }: { trend: IndicatorTrend }) {
+  const { enabled: highContrast } = useHighContrast()
   const base = "inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium"
 
   if (trend.kind === "up") {
     return (
-      <span className={cn(base, "bg-emerald-50 text-emerald-800")}>
+      <span
+        className={cn(
+          base,
+          highContrast
+            ? "border border-emerald-900 bg-white text-emerald-900"
+            : "bg-emerald-50 text-emerald-800",
+        )}
+      >
         <svg className="size-2.5 shrink-0" viewBox="0 0 8 8" aria-hidden>
           <path fill="currentColor" d="M4 1.5 7.5 6H.5L4 1.5z" />
         </svg>
@@ -70,7 +112,14 @@ function TrendBadge({ trend }: { trend: IndicatorTrend }) {
 
   if (trend.kind === "down") {
     return (
-      <span className={cn(base, "bg-rose-50 text-rose-800")}>
+      <span
+        className={cn(
+          base,
+          highContrast
+            ? "border border-rose-900 bg-white text-rose-900"
+            : "bg-rose-50 text-rose-800",
+        )}
+      >
         <svg className="size-2.5 shrink-0 rotate-180" viewBox="0 0 8 8" aria-hidden>
           <path fill="currentColor" d="M4 1.5 7.5 6H.5L4 1.5z" />
         </svg>
@@ -80,10 +129,32 @@ function TrendBadge({ trend }: { trend: IndicatorTrend }) {
   }
 
   if (trend.kind === "unavailable") {
-    return <span className={cn(base, "bg-slate-100 text-slate-500")}>{trend.label}</span>
+    return (
+      <span
+        className={cn(
+          base,
+          highContrast
+            ? "border border-slate-900 bg-white text-slate-900"
+            : "bg-slate-100 text-slate-500",
+        )}
+      >
+        {trend.label}
+      </span>
+    )
   }
 
-  return <span className={cn(base, "bg-slate-100 text-slate-600")}>{trend.label}</span>
+  return (
+    <span
+      className={cn(
+        base,
+        highContrast
+          ? "border border-slate-900 bg-white text-slate-900"
+          : "bg-slate-100 text-slate-600",
+      )}
+    >
+      {trend.label}
+    </span>
+  )
 }
 
 export const IndicatorCard: React.FC<IndicatorCardProps> = ({
@@ -98,25 +169,51 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
   trend,
   className,
 }) => {
-  const tokens = variantTokens[variant]
+  const { enabled: highContrast } = useHighContrast()
+  const tokens = (highContrast ? highContrastVariantTokens : variantTokens)[variant]
   const clamped = progress === undefined ? undefined : Math.min(100, Math.max(0, progress))
 
   const showProgressLabels = progressMinLabel !== undefined || progressMaxLabel !== undefined
 
+  const ariaLabel = [
+    title,
+    value,
+    subtitle,
+    progressPercentLabel && `${progressPercentLabel} of goal`,
+    trend?.label,
+  ]
+    .filter(Boolean)
+    .join(", ")
+
   return (
     <div
+      tabIndex={0}
+      role="group"
+      aria-label={ariaLabel}
       className={cn(
-        "w-full overflow-hidden border border-slate-100 bg-white p-5 shadow-sm",
-        "border-t-[4px]",
+        "w-full overflow-hidden border bg-white p-5 shadow-sm",
+        "border-t-[4px] outline-none transition focus-visible:ring-2 focus-visible:ring-inset",
+        highContrast
+          ? "border-black focus-visible:ring-black"
+          : "border-slate-100 focus-visible:ring-[#1DE4EB]",
         tokens.border,
         className,
       )}
     >
-      <p className="font-poppins text-xs font-semibold tracking-widest text-[#131F29]/50 uppercase">
+      <p
+        className={cn(
+          "font-poppins text-xs font-semibold tracking-widest uppercase",
+          highContrast ? "text-black" : "text-[#131F29]/50",
+        )}
+      >
         {title}
       </p>
       <p className="mt-1.5 text-3xl font-bold tracking-tight text-[#131F29]">{value}</p>
-      {subtitle && <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>}
+      {subtitle && (
+        <p className={cn("mt-0.5 text-sm", highContrast ? "text-black" : "text-slate-500")}>
+          {subtitle}
+        </p>
+      )}
 
       {clamped !== undefined && (
         <div className="mt-4">
@@ -128,7 +225,10 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
             </div>
           )}
           <div
-            className="h-2 w-full overflow-hidden rounded-full bg-slate-200/90"
+            className={cn(
+              "h-2 w-full overflow-hidden rounded-full",
+              highContrast ? "border border-black bg-white" : "bg-slate-200/90",
+            )}
             role="progressbar"
             aria-valuenow={clamped}
             aria-valuemin={0}
@@ -143,7 +243,12 @@ export const IndicatorCard: React.FC<IndicatorCardProps> = ({
             />
           </div>
           {showProgressLabels && (
-            <div className="mt-1.5 flex justify-between gap-2 text-xs text-slate-500">
+            <div
+              className={cn(
+                "mt-1.5 flex justify-between gap-2 text-xs",
+                highContrast ? "text-black" : "text-slate-500",
+              )}
+            >
               <span>{progressMinLabel ?? ""}</span>
               <span className="text-right">{progressMaxLabel ?? ""}</span>
             </div>

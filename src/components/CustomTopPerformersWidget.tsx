@@ -6,10 +6,13 @@ import {
 } from "@sisense/sdk-ui"
 import { useMemo } from "react"
 import { topListFromQuery } from "../hooks/useEcommerceReportData"
+import { useHighContrast } from "../hooks/useHighContrast"
+import { cn } from "../utils/tailwind.helper"
 import { TopPerformersList } from "./TopPerformersList"
 
 export const CustomTopPerformersWidget: CustomWidgetComponent = (props) => {
   const { data, isLoading, isError } = useExecuteCustomWidgetQuery(props)
+  const { enabled: highContrast } = useHighContrast()
 
   const dimColumn = props.dataOptions["dimensions"]?.[0]?.column as Attribute | undefined
   const dimName = dimColumn?.name ?? ""
@@ -19,7 +22,12 @@ export const CustomTopPerformersWidget: CustomWidgetComponent = (props) => {
 
   if (isError) {
     return (
-      <div className="flex h-full items-center justify-center text-sm text-red-500">
+      <div
+        className={cn(
+          "flex h-full items-center justify-center text-sm",
+          highContrast ? "text-red-900" : "text-red-500",
+        )}
+      >
         Query failed
       </div>
     )

@@ -1,6 +1,8 @@
-import { useState, type FormEvent } from "react";
-import { useSisenseConnection } from "../hooks/useSisenseConnection";
-import { cn } from "../utils/tailwind.helper";
+import { useState, type FormEvent } from "react"
+import { useSisenseConnection } from "../hooks/useSisenseConnection"
+import { useHighContrast } from "../hooks/useHighContrast"
+import { HighContrastButton } from "../components/HighContrastButton"
+import { cn } from "../utils/tailwind.helper"
 
 // Sisense brand palette
 // Fusion Black: #131F29 | Seabyte: #94F5F0 | Aquabyte: #1DE4EB
@@ -20,7 +22,7 @@ const SisenseLogo = () => (
       d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z"
     />
   </svg>
-);
+)
 
 const EyeIcon = ({ open }: { open: boolean }) =>
   open ? (
@@ -41,28 +43,34 @@ const EyeIcon = ({ open }: { open: boolean }) =>
       />
       <path d="M10.748 13.93l2.523 2.523a10.003 10.003 0 0 1-3.27.547c-4.258 0-7.894-2.66-9.337-6.41a1.651 1.651 0 0 1 0-1.186A10.007 10.007 0 0 1 2.839 6.02L6.07 9.252a4 4 0 0 0 4.678 4.678Z" />
     </svg>
-  );
+  )
 
 interface StepProps {
-  number: number;
-  children: React.ReactNode;
+  number: number
+  highContrast: boolean
+  children: React.ReactNode
 }
 
-const Step = ({ number, children }: StepProps) => (
+const Step = ({ number, highContrast, children }: StepProps) => (
   <li className="flex gap-2.5">
-    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#1DE4EB]/20 text-[10px] font-bold text-[#1DE4EB]">
+    <span
+      className={cn(
+        "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold",
+        highContrast ? "border border-black bg-white text-black" : "bg-[#1DE4EB]/20 text-[#1DE4EB]",
+      )}
+    >
       {number}
     </span>
     <span>{children}</span>
   </li>
-);
+)
 
 interface ConnectScreenProps {
-  initialUrl?: string;
-  initialToken?: string;
-  initialDashboardId?: string;
-  onCancel?: () => void;
-  onConnected?: () => void;
+  initialUrl?: string
+  initialToken?: string
+  initialDashboardId?: string
+  onCancel?: () => void
+  onConnected?: () => void
 }
 
 export function ConnectScreen({
@@ -72,67 +80,97 @@ export function ConnectScreen({
   onCancel,
   onConnected,
 }: ConnectScreenProps) {
-  const { connect } = useSisenseConnection();
-  const [url, setUrl] = useState(initialUrl);
-  const [token, setToken] = useState(initialToken);
-  const [dashboardId, setDashboardId] = useState(initialDashboardId);
-  const [showToken, setShowToken] = useState(false);
-  const [showTokenHelp, setShowTokenHelp] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [isConnecting, setIsConnecting] = useState(false);
+  const { connect } = useSisenseConnection()
+  const { enabled: highContrastEnabled } = useHighContrast()
+  const [url, setUrl] = useState(initialUrl)
+  const [token, setToken] = useState(initialToken)
+  const [dashboardId, setDashboardId] = useState(initialDashboardId)
+  const [showToken, setShowToken] = useState(false)
+  const [showTokenHelp, setShowTokenHelp] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [isConnecting, setIsConnecting] = useState(false)
 
-  const isEditing = Boolean(initialUrl);
+  const isEditing = Boolean(initialUrl)
 
   async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
+    e.preventDefault()
+    setError(null)
 
-    const trimmedUrl = url.trim().replace(/\/$/, "");
-    const trimmedToken = token.trim();
+    const trimmedUrl = url.trim().replace(/\/$/, "")
+    const trimmedToken = token.trim()
 
     if (!trimmedUrl) {
-      setError("Sisense URL is required.");
-      return;
+      setError("Sisense URL is required.")
+      return
     }
     if (!/^https?:\/\/.+/.test(trimmedUrl)) {
-      setError("URL must start with http:// or https://");
-      return;
+      setError("URL must start with http:// or https://")
+      return
     }
     if (!trimmedToken) {
-      setError("API token is required.");
-      return;
+      setError("API token is required.")
+      return
     }
 
-    setIsConnecting(true);
-    await new Promise((r) => setTimeout(r, 400));
-    connect(trimmedUrl, trimmedToken, dashboardId || undefined);
-    onConnected?.();
+    setIsConnecting(true)
+    await new Promise((r) => setTimeout(r, 400))
+    connect(trimmedUrl, trimmedToken, dashboardId || undefined)
+    onConnected?.()
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F2F4F4]">
+    <div
+      className={cn(
+        "flex min-h-screen flex-col",
+        highContrastEnabled ? "bg-white" : "bg-[#F2F4F4]",
+      )}
+    >
       {/* Header — Fusion Black brand strip */}
-      <header className="flex items-center gap-3 bg-[#131F29] px-6 py-5">
-        <SisenseLogo />
-        <span className="text-lg font-semibold tracking-tight text-white">
-          Sisense
-        </span>
-        <span className="ml-1 bg-[#1DE4EB]/15 px-2 py-0.5 text-xs font-medium text-[#94F5F0]">
-          Compose SDK Demo
-        </span>
+      <header
+        className={cn(
+          "flex items-center justify-between gap-3 px-6 py-5",
+          highContrastEnabled ? "bg-black" : "bg-[#131F29]",
+        )}
+      >
+        <div className="flex items-center gap-3">
+          <SisenseLogo />
+          <span className="text-lg font-semibold tracking-tight text-white">Sisense</span>
+          <span
+            className={cn(
+              "ml-1 px-2 py-0.5 text-xs font-medium",
+              highContrastEnabled
+                ? "border border-white text-white"
+                : "bg-[#1DE4EB]/15 text-[#94F5F0]",
+            )}
+          >
+            Compose SDK Demo
+          </span>
+        </div>
+
+        <HighContrastButton />
       </header>
 
       {/* Main */}
       <main className="flex flex-1 items-center justify-center px-4 py-12">
         <div className="w-full max-w-md">
           {/* Card */}
-          <div className="overflow-hidden bg-white shadow-xl shadow-black/10">
+          <div
+            className={cn(
+              "overflow-hidden bg-white shadow-xl shadow-black/10",
+              highContrastEnabled && "border border-black",
+            )}
+          >
             {/* Card header — Fusion Black with Seabyte accent */}
-            <div className="bg-[#131F29] px-8 py-7">
+            <div className={cn("px-8 py-7", highContrastEnabled ? "bg-black" : "bg-[#131F29]")}>
               <h1 className="text-xl font-semibold text-white">
                 {isEditing ? "Connection Settings" : "Connect to Sisense"}
               </h1>
-              <p className="mt-1 text-sm text-[#94F5F0]/80">
+              <p
+                className={cn(
+                  "mt-1 text-sm",
+                  highContrastEnabled ? "text-white" : "text-[#94F5F0]/80",
+                )}
+              >
                 {isEditing
                   ? "Update your instance URL, token, or dashboard ID."
                   : "Enter your instance URL and API token to explore the dashboard."}
@@ -140,7 +178,7 @@ export function ConnectScreen({
             </div>
 
             {/* Aquabyte rule */}
-            <div className="h-0.5 bg-[#1DE4EB]" />
+            <div className={cn("h-0.5", highContrastEnabled ? "bg-white" : "bg-[#1DE4EB]")} />
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-5 px-8 py-7">
@@ -148,7 +186,10 @@ export function ConnectScreen({
               <div className="space-y-1.5">
                 <label
                   htmlFor="sisense-url"
-                  className="block text-sm font-medium text-slate-700"
+                  className={cn(
+                    "block text-sm font-medium",
+                    highContrastEnabled ? "text-black" : "text-slate-700",
+                  )}
                 >
                   Sisense URL
                 </label>
@@ -160,11 +201,14 @@ export function ConnectScreen({
                   value={url}
                   onChange={(e) => setUrl(e.target.value)}
                   className={cn(
-                    "w-full border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400",
-                    "outline-none transition focus:border-transparent focus:ring-2 focus:ring-[#1DE4EB]",
+                    "w-full border px-3.5 py-2.5 text-sm placeholder:text-slate-400",
+                    "outline-none transition focus:border-transparent",
+                    highContrastEnabled
+                      ? "border-black text-black focus:ring-2 focus:ring-black"
+                      : "border-slate-300 text-slate-900 focus:ring-2 focus:ring-[#1DE4EB]",
                   )}
                 />
-                <p className="text-xs text-slate-500">
+                <p className={cn("text-xs", highContrastEnabled ? "text-black" : "text-slate-500")}>
                   The base URL you use to log in to your Sisense instance.
                 </p>
               </div>
@@ -174,31 +218,48 @@ export function ConnectScreen({
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="sisense-token"
-                    className="block text-sm font-medium text-slate-700"
+                    className={cn(
+                      "block text-sm font-medium",
+                      highContrastEnabled ? "text-black" : "text-slate-700",
+                    )}
                   >
                     API Token
                   </label>
                   <button
                     type="button"
                     onClick={() => setShowTokenHelp((v) => !v)}
-                    className="text-xs font-medium text-[#131F29] underline decoration-[#1DE4EB] hover:decoration-[#94F5F0]"
+                    className={cn(
+                      "text-xs font-medium underline",
+                      highContrastEnabled
+                        ? "text-black decoration-black"
+                        : "text-[#131F29] decoration-[#1DE4EB] hover:decoration-[#94F5F0]",
+                    )}
                   >
                     {showTokenHelp ? "Hide instructions" : "How do I get one?"}
                   </button>
                 </div>
 
                 {showTokenHelp && (
-                  <ol className="space-y-1.5 bg-[#94F5F0]/10 px-4 py-3 text-xs text-slate-600">
-                    <Step number={1}>Log in to your Sisense instance.</Step>
-                    <Step number={2}>
+                  <ol
+                    className={cn(
+                      "space-y-1.5 px-4 py-3 text-xs",
+                      highContrastEnabled
+                        ? "border border-black bg-white text-black"
+                        : "bg-[#94F5F0]/10 text-slate-600",
+                    )}
+                  >
+                    <Step number={1} highContrast={highContrastEnabled}>
+                      Log in to your Sisense instance.
+                    </Step>
+                    <Step number={2} highContrast={highContrastEnabled}>
                       Click your avatar in the top-right corner, then select{" "}
                       <strong>Profile</strong>.
                     </Step>
-                    <Step number={3}>
+                    <Step number={3} highContrast={highContrastEnabled}>
                       Scroll to the <strong>API Token</strong> section and click{" "}
                       <strong>Generate</strong> (or copy an existing token).
                     </Step>
-                    <Step number={4}>
+                    <Step number={4} highContrast={highContrastEnabled}>
                       Paste the full JWT value in the field below.
                     </Step>
                   </ol>
@@ -213,35 +274,58 @@ export function ConnectScreen({
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
                     className={cn(
-                      "w-full border border-slate-300 px-3.5 py-2.5 pr-10 text-sm text-slate-900 placeholder:text-slate-400",
-                      "outline-none transition focus:border-transparent focus:ring-2 focus:ring-[#1DE4EB]",
+                      "w-full border px-3.5 py-2.5 pr-10 text-sm placeholder:text-slate-400",
+                      "outline-none transition focus:border-transparent",
+                      highContrastEnabled
+                        ? "border-black text-black focus:ring-2 focus:ring-black"
+                        : "border-slate-300 text-slate-900 focus:ring-2 focus:ring-[#1DE4EB]",
                     )}
                   />
                   <button
                     type="button"
                     aria-label={showToken ? "Hide token" : "Show token"}
                     onClick={() => setShowToken((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className={cn(
+                      "absolute right-3 top-1/2 -translate-y-1/2",
+                      highContrastEnabled
+                        ? "text-black hover:text-black/70"
+                        : "text-slate-400 hover:text-slate-600",
+                    )}
                   >
                     <EyeIcon open={showToken} />
                   </button>
                 </div>
-                <p className="text-xs text-slate-500">
-                  Requires at least <strong>Viewer</strong> access on the{" "}
-                  <em>Sample ECommerce</em> ElasticCube.
+                <p className={cn("text-xs", highContrastEnabled ? "text-black" : "text-slate-500")}>
+                  Requires at least <strong>Viewer</strong> access on the <em>Sample ECommerce</em>{" "}
+                  ElasticCube.
                 </p>
               </div>
 
               {/* Dashboard ID — optional, enables Custom Widget tab */}
-              <div className="space-y-1.5 border-t border-slate-100 pt-5">
+              <div
+                className={cn(
+                  "space-y-1.5 border-t pt-5",
+                  highContrastEnabled ? "border-black" : "border-slate-100",
+                )}
+              >
                 <div className="flex items-center gap-2">
                   <label
                     htmlFor="sisense-dashboard-id"
-                    className="block text-sm font-medium text-slate-700"
+                    className={cn(
+                      "block text-sm font-medium",
+                      highContrastEnabled ? "text-black" : "text-slate-700",
+                    )}
                   >
                     Dashboard ID
                   </label>
-                  <span className="bg-[#F2F4F4] px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                  <span
+                    className={cn(
+                      "px-1.5 py-0.5 text-[10px] font-medium",
+                      highContrastEnabled
+                        ? "border border-black text-black"
+                        : "bg-[#F2F4F4] text-slate-400",
+                    )}
+                  >
                     optional
                   </span>
                 </div>
@@ -253,28 +337,57 @@ export function ConnectScreen({
                   value={dashboardId}
                   onChange={(e) => setDashboardId(e.target.value)}
                   className={cn(
-                    "w-full border border-slate-300 px-3.5 py-2.5 font-mono text-sm text-slate-900 placeholder:font-sans placeholder:text-slate-400",
-                    "outline-none transition focus:border-transparent focus:ring-2 focus:ring-[#1DE4EB]",
+                    "w-full border px-3.5 py-2.5 font-mono text-sm placeholder:font-sans placeholder:text-slate-400",
+                    "outline-none transition focus:border-transparent",
+                    highContrastEnabled
+                      ? "border-black text-black focus:ring-2 focus:ring-black"
+                      : "border-slate-300 text-slate-900 focus:ring-2 focus:ring-[#1DE4EB]",
                   )}
                 />
-                <div className="bg-[#94F5F0]/10 px-3.5 py-3 text-xs text-slate-600">
-                  <p className="font-medium text-[#131F29]">
+                <div
+                  className={cn(
+                    "px-3.5 py-3 text-xs",
+                    highContrastEnabled
+                      ? "border border-black bg-white text-black"
+                      : "bg-[#94F5F0]/10 text-slate-600",
+                  )}
+                >
+                  <p
+                    className={cn(
+                      "font-medium",
+                      highContrastEnabled ? "text-black" : "text-[#131F29]",
+                    )}
+                  >
                     Enables the Custom Widget tab
                   </p>
                   <p className="mt-1">
                     The dashboard must contain a{" "}
-                    <strong className="text-[#131F29]">Histogram</strong>{" "}
+                    <strong className={highContrastEnabled ? "text-black" : "text-[#131F29]"}>
+                      Histogram
+                    </strong>{" "}
                     widget. The Custom Widget tab will replace it with the{" "}
-                    <strong className="text-[#131F29]">Top Performers</strong>{" "}
+                    <strong className={highContrastEnabled ? "text-black" : "text-[#131F29]"}>
+                      Top Performers
+                    </strong>{" "}
                     component built with Compose SDK.
                   </p>
                   <p className="mt-2">
-                    To find the dashboard OID: open the dashboard in Sisense,
-                    then copy the ID from the URL —{" "}
-                    <span className="font-mono text-slate-500">
+                    To find the dashboard OID: open the dashboard in Sisense, then copy the ID from
+                    the URL —{" "}
+                    <span
+                      className={cn(
+                        "font-mono",
+                        highContrastEnabled ? "text-black" : "text-slate-500",
+                      )}
+                    >
                       /app/main#/dashboards/
                     </span>
-                    <strong className="font-mono text-[#131F29]">
+                    <strong
+                      className={cn(
+                        "font-mono",
+                        highContrastEnabled ? "text-black" : "text-[#131F29]",
+                      )}
+                    >
                       &lt;dashboard-id&gt;
                     </strong>
                   </p>
@@ -285,26 +398,29 @@ export function ConnectScreen({
               {error && (
                 <p
                   role="alert"
-                  className="bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+                  className={cn(
+                    "px-3.5 py-2.5 text-sm",
+                    highContrastEnabled
+                      ? "border border-red-900 bg-white text-red-900"
+                      : "bg-red-50 text-red-700",
+                  )}
                 >
                   {error}
                 </p>
               )}
 
               {/* Actions */}
-              <div
-                className={cn(
-                  "flex gap-3",
-                  isEditing ? "flex-row-reverse" : "flex-col",
-                )}
-              >
+              <div className={cn("flex gap-3", isEditing ? "flex-row-reverse" : "flex-col")}>
                 <button
                   type="submit"
                   disabled={isConnecting}
                   className={cn(
-                    "flex-1 bg-[#1DE4EB] px-4 py-2.5 text-sm font-semibold text-[#131F29]",
-                    "transition hover:bg-[#94F5F0] focus:outline-none focus:ring-2 focus:ring-[#1DE4EB] focus:ring-offset-2",
+                    "flex-1 px-4 py-2.5 text-sm font-semibold transition",
+                    "focus:outline-none focus:ring-2 focus:ring-offset-2",
                     "disabled:cursor-not-allowed disabled:opacity-60",
+                    highContrastEnabled
+                      ? "bg-black text-white hover:bg-black/85 focus:ring-black"
+                      : "bg-[#1DE4EB] text-[#131F29] hover:bg-[#94F5F0] focus:ring-[#1DE4EB]",
                   )}
                 >
                   {isConnecting ? "Saving…" : isEditing ? "Save" : "Connect"}
@@ -314,7 +430,12 @@ export function ConnectScreen({
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="flex-1 border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                    className={cn(
+                      "flex-1 border px-4 py-2.5 text-sm font-medium transition",
+                      highContrastEnabled
+                        ? "border-black text-black hover:bg-black hover:text-white"
+                        : "border-slate-300 text-slate-600 hover:bg-slate-50",
+                    )}
                   >
                     Cancel
                   </button>
@@ -324,26 +445,43 @@ export function ConnectScreen({
           </div>
 
           {/* Data model note */}
-          <div className="mt-5 border border-[#1DE4EB]/40 bg-white px-5 py-4 text-xs text-slate-500">
-            <p className="font-medium text-[#131F29]">
+          <div
+            className={cn(
+              "mt-5 border bg-white px-5 py-4 text-xs",
+              highContrastEnabled
+                ? "border-black text-black"
+                : "border-[#1DE4EB]/40 text-slate-500",
+            )}
+          >
+            <p className={cn("font-medium", highContrastEnabled ? "text-black" : "text-[#131F29]")}>
               Required: SampleEcommerce ElasticCube
             </p>
             <p className="mt-1">
-              This demo queries the <em>Sample ECommerce</em> data source that
-              ships with every Sisense installation. Confirm it is live under{" "}
-              <strong className="text-[#131F29]">Admin → Data</strong> before
-              connecting.
+              This demo queries the <em>Sample ECommerce</em> data source that ships with every
+              Sisense installation. Confirm it is live under{" "}
+              <strong className={highContrastEnabled ? "text-black" : "text-[#131F29]"}>
+                Admin → Data
+              </strong>{" "}
+              before connecting.
             </p>
           </div>
         </div>
       </main>
 
       {/* Footer — community disclaimer */}
-      <footer className="border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-400">
-        This is a <strong className="text-slate-500">community project</strong>,
-        not an official Sisense product. It is not supported by Sisense. Use at
-        your own discretion.
+      <footer
+        className={cn(
+          "border-t px-6 py-4 text-center text-xs",
+          highContrastEnabled ? "border-black text-black" : "border-slate-200 text-slate-400",
+        )}
+      >
+        This is a{" "}
+        <strong className={highContrastEnabled ? "text-black" : "text-slate-500"}>
+          community project
+        </strong>
+        , not an official Sisense product. It is not supported by Sisense. Use at your own
+        discretion.
       </footer>
     </div>
-  );
+  )
 }
