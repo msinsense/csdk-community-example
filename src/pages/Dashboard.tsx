@@ -5,13 +5,23 @@ import { ReportHeader } from "../components/ReportHeader"
 import { cn } from "../utils/tailwind.helper"
 import { ReportTab } from "../components/tabs/ReportTab"
 import { CustomWidgetTab } from "../components/tabs/CustomWidgetTab"
+import { SandboxTab } from "../components/tabs/SandboxTab"
 
-type Tab = "report" | "custom-widget"
+type Tab = "report" | "custom-widget" | "sandbox"
+
+const STORAGE_KEY = "active-tab"
+
+function loadStoredTab(): Tab | null {
+  try {
+    return sessionStorage.getItem(STORAGE_KEY) as Tab | null
+  } catch {
+    return null
+  }
+}
 
 export function Dashboard({ onConfig }: { onConfig: () => void }) {
   const { connection } = useSisenseConnection()
   const { enabled: highContrastEnabled } = useHighContrast()
-  const [activeTab, setActiveTab] = useState<Tab>("report")
 
   const tabs: { id: Tab; label: string; disabled?: boolean }[] = [
     { id: "report", label: "ECommerce Report" },
@@ -20,7 +30,21 @@ export function Dashboard({ onConfig }: { onConfig: () => void }) {
       label: "Custom Widget",
       disabled: !connection?.dashboardId,
     },
+    ...(import.meta.env.DEV ? [{ id: "sandbox" as const, label: "Sandbox" }] : []),
   ]
+
+  const [activeTab, setActiveTabState] = useState<Tab>(() => {
+    const stored = loadStoredTab()
+    const isValid = stored && tabs.some((tab) => tab.id === stored && !tab.disabled)
+    return isValid ? stored : "report"
+  })
+
+  function setActiveTab(tab: Tab) {
+    setActiveTabState(tab)
+    try {
+      sessionStorage.setItem(STORAGE_KEY, tab)
+    } catch {}
+  }
 
   return (
     <div className={cn("min-h-screen", highContrastEnabled ? "bg-white" : "bg-[#F2F4F4]")}>
@@ -72,6 +96,7 @@ export function Dashboard({ onConfig }: { onConfig: () => void }) {
 
       {activeTab === "report" && <ReportTab />}
       {activeTab === "custom-widget" && <CustomWidgetTab />}
+      {activeTab === "sandbox" && <SandboxTab />}
     </div>
   )
 }
